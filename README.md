@@ -45,5 +45,14 @@
 
 ---
 
+### Development Note
+This project was designed, directed, and deployed by me with AI-assisted coding (Gemini). Product architecture, curriculum alignment with the *Türkiye Yüzyılı Maarif Modeli*, UI/UX decisions, and Firebase integration were iteratively refined and tested throughout development.
+
+
+### Geliştirme Notu
+Bu proje, yapay zekâ destekli geliştirme (Gemini) kullanılarak tarafımdan tasarlanmış, yönlendirilmiş ve yayına alınmıştır. Ürün mimarisi, *Türkiye Yüzyılı Maarif Modeli* müfredat uyumu, arayüz/tasarım kararları ve Firebase entegrasyonu geliştirme sürecinde adım adım test edilip şekillendirilmiştir.
+
+---
+
 ## License / Lisans
 MIT License — [LICENSE](LICENSE)
