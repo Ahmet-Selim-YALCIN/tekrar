@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tekrar — YKS Maarif Akıllı Tekrar Koçu</title>
-  <!-- Tarayıcı Sekmesi İkonu (Fildişi Zemin + Terakota Serif "T") -->
+  <!-- Favicon: Fildişi Zemin + Terakota Serif "T" -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3EB'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23C4452D'%3ET%3C/text%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Lora (Editoryal Serif), Plus Jakarta Sans (Gövde), IBM Plex Mono (Sayılar/Tarihler) -->
+  <!-- Google Fonts: Lora, Plus Jakarta Sans, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,78 +16,74 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
+      darkMode: "class",
       theme: {
         extend: {
           fontFamily: {
-            serif: ['Lora', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'monospace'],
+            serif: ["Lora", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            mono: ["IBM Plex Mono", "monospace"]
           },
           colors: {
             paper: {
-              bg: '#F7F3EB',
-              card: '#FFFDF8',
-              border: '#E2D9C8',
-              subtle: '#EFE9DC',
+              bg: "#F7F3EB",
+              card: "#FFFDF9",
+              border: "#E6DFD3",
+              subtle: "#EFE9DC"
             },
             coal: {
-              bg: '#191715',
-              card: '#23201D',
-              border: '#35302B',
-              subtle: '#2B2723',
+              bg: "#191715",
+              card: "#23201D",
+              border: "#35302B",
+              subtle: "#2B2723"
             },
             terracotta: {
-              DEFAULT: '#C4452D',
-              hover: '#A33520',
-              tint: '#F9EAE6',
-              dark: '#DF5E45',
+              DEFAULT: "#C4452D",
+              hover: "#A33520",
+              tint: "#F9EAE6",
+              dark: "#E0634B"
             },
             sage: {
-              DEFAULT: '#3D7A64',
-              tint: '#EBF4F0',
-              dark: '#57A388',
+              DEFAULT: "#3D7A64",
+              tint: "#EBF4F0",
+              dark: "#57A388"
             },
             mustard: {
-              DEFAULT: '#C28426',
-              tint: '#FBF3E4',
+              DEFAULT: "#C28426",
+              tint: "#FBF3E4"
             },
             ink: {
-              DEFAULT: '#1C1B19',
-              muted: '#5E5A52',
-              faint: '#8A8479',
-              light: '#F3EFE6',
-            },
-          },
-          boxShadow: {
-            card: '0 2px 8px rgba(28, 27, 25, 0.04)',
-          },
-        },
-      },
+              DEFAULT: "#1F1C18",
+              muted: "#6B645B",
+              faint: "#8E877D",
+              light: "#F3EFE6"
+            }
+          }
+        }
+      }
     };
   </script>
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       background-color: #F7F3EB;
-      color: #1C1B19;
+      color: #1F1C18;
     }
     .dark body {
       background-color: #191715;
       color: #F3EFE6;
     }
     .font-serif-title {
-      font-family: 'Lora', Georgia, serif;
+      font-family: "Lora", Georgia, serif;
     }
     .tabular-nums-mono {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: "IBM Plex Mono", monospace;
       font-variant-numeric: tabular-nums;
     }
-    /* İnce defter kağıdı dokusu hissi */
     .notebook-card {
-      background-color: #FFFDF8;
-      border: 1px solid #E2D9C8;
-      box-shadow: 0 2px 8px rgba(28, 27, 25, 0.04);
+      background-color: #FFFDF9;
+      border: 1px solid #E6DFD3;
+      box-shadow: 0 2px 8px rgba(31, 28, 24, 0.04);
     }
     .dark .notebook-card {
       background-color: #23201D;
@@ -96,15 +92,15 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(138, 132, 121, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(142, 135, 125, 0.35); border-radius: 9999px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased transition-colors duration-200">
+<body class="min-h-screen flex flex-col antialiased transition-colors duration-200 pb-20 md:pb-0">
 
   <!-- ===================================================================== -->
-  <!-- 1. GİRİŞ / KAYIT EKRANI (İKİ SÜTUNLU EDİTORYAL DÜZEN)                 -->
+  <!-- 1. GİRİŞ / KAYIT EKRANI                                               -->
   <!-- ===================================================================== -->
   <div id="auth-screen" class="fixed inset-0 z-50 bg-paper-bg dark:bg-coal-bg overflow-y-auto flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-4xl notebook-card rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 my-auto">
@@ -133,17 +129,15 @@
 
       <!-- Sağ Sütun: Giriş / Kayıt Formu -->
       <div class="md:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-        <!-- Sekme Geçişi -->
         <div class="flex items-center gap-6 border-b border-paper-border dark:border-coal-border mb-6">
-          <button id="auth-tab-login" onclick="setAuthMode('login')" class="pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors">
+          <button id="auth-tab-login" type="button" onclick="setAuthMode('login')" class="pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors">
             Giriş Yap
           </button>
-          <button id="auth-tab-register" onclick="setAuthMode('register')" class="pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-ink-light transition-colors">
+          <button id="auth-tab-register" type="button" onclick="setAuthMode('register')" class="pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-ink-light transition-colors">
             Kayıt Ol
           </button>
         </div>
 
-        <!-- Uyarı / Bilgi Kutusu -->
         <div id="auth-alert" class="hidden mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium"></div>
 
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -185,13 +179,13 @@
           <div class="relative flex justify-center text-xs"><span class="px-3 bg-paper-card dark:bg-coal-card text-ink-faint">veya</span></div>
         </div>
 
-        <button onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl bg-paper-bg hover:bg-paper-subtle dark:bg-coal-bg dark:hover:bg-coal-subtle border border-paper-border dark:border-coal-border text-ink dark:text-ink-light font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors">
+        <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl bg-paper-bg hover:bg-paper-subtle dark:bg-coal-bg dark:hover:bg-coal-subtle border border-paper-border dark:border-coal-border text-ink dark:text-ink-light font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
           <span>Google ile Giriş Yap</span>
         </button>
 
         <div class="mt-5 text-center">
-          <button onclick="openFieldPickModal(true)" class="text-xs font-medium text-ink-muted dark:text-stone-400 hover:text-terracotta underline underline-offset-4 transition-colors">
+          <button type="button" onclick="openFieldPickModal(true)" class="text-xs font-medium text-ink-muted dark:text-stone-400 hover:text-terracotta underline underline-offset-4 transition-colors">
             Misafir Olarak Devam Et
           </button>
         </div>
@@ -203,59 +197,80 @@
   <!-- 2. ANA UYGULAMA KABUĞU                                                -->
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
-    <!-- ÜST BAR -->
+    <!-- ÜST BAR (MASAÜSTÜ VE MOBİL ÜST BİLGİ) -->
     <header class="sticky top-0 z-30 bg-paper-card/95 dark:bg-coal-card/95 backdrop-blur-sm border-b border-paper-border dark:border-coal-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16 gap-3">
-          <!-- Sol: Sade Tipografik Marka -->
-          <button onclick="switchTab('today')" class="flex items-center gap-2.5 text-left">
+          <!-- Sol: Tipografik Marka -->
+          <button type="button" onclick="switchTab('today')" class="flex items-center gap-2.5 text-left">
             <div class="w-8 h-8 rounded-lg bg-terracotta text-paper-card font-serif-title font-bold text-lg flex items-center justify-center shrink-0">T</div>
             <span class="font-serif-title text-xl font-bold tracking-tight text-ink dark:text-ink-light">Tekrar</span>
           </button>
 
-          <!-- Orta: 4 Sade Sekme (Masaüstü) -->
+          <!-- Orta: 5 Sekme (Masaüstü) -->
           <nav class="hidden md:flex items-center gap-1">
-            <button onclick="switchTab('today')" data-tab="today" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('today')" data-tab="today" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
               <span>Bugün</span>
               <span id="nav-due-badge" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-terracotta text-white tabular-nums-mono">0</span>
             </button>
-            <button onclick="switchTab('curriculum')" data-tab="curriculum" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Müfredat</button>
-          <!-- Sağ: Bulut Durumu, Alan Rozeti, Tema, Profil -->
+            <button type="button" onclick="switchTab('curriculum')" data-tab="curriculum" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Müfredat</button>
+            <button type="button" onclick="switchTab('calendar')" data-tab="calendar" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Takvim</button>
+            <button type="button" onclick="switchTab('curve')" data-tab="curve" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Hafıza Eğrisi</button>
+            <button type="button" onclick="switchTab('account')" data-tab="account" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Hesap</button>
+          </nav>
+
+          <!-- Sağ: Senkronizasyon Durumu, Alan Rozeti, Tema -->
           <div class="flex items-center gap-2">
-            <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark">
+            <span id="sync-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-paper-subtle text-ink-muted dark:bg-coal-subtle dark:text-stone-400">
               <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-              <span id="sync-status-text">Bulut senkronize</span>
+              <span id="sync-status-text">Yerel Mod</span>
             </span>
             <span id="header-field-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums-mono bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark">SAY</span>
-            <button onclick="toggleTheme()" title="Tema Değiştir" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle text-ink-muted dark:text-stone-300 transition-colors">
+            <button type="button" onclick="toggleTheme()" title="Tema Değiştir" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle text-ink-muted dark:text-stone-300 transition-colors">
               <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
               <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
             </button>
-            <button onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle text-xs sm:text-sm font-medium transition-colors">
+            <button type="button" onclick="switchTab('account')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle text-xs sm:text-sm font-medium transition-colors">
               <i data-lucide="user" class="w-3.5 h-3.5 text-ink-muted dark:text-stone-400"></i>
               <span id="header-user-name" class="max-w-[100px] truncate">Öğrenci</span>
             </button>
           </div>
         </div>
-
-        <!-- Mobil Sekmeler -->
-        <nav class="flex md:hidden items-center justify-between gap-1 pb-2.5 overflow-x-auto no-scrollbar">
-          <button onclick="switchTab('today')" data-tab="today" class="nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-center whitespace-nowrap">
-            Bugün <span id="nav-due-badge-mobile" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-terracotta text-white text-[10px] tabular-nums-mono">0</span>
-          </button>
-          <button onclick="switchTab('curriculum')" data-tab="curriculum" class="nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-center whitespace-nowrap">Müfredat</button>
-          <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-center whitespace-nowrap">Takvim</button>
-          <button onclick="switchTab('curve')" data-tab="curve" class="nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-center whitespace-nowrap">Hafıza Eğrisi</button>
-        </nav>
       </div>
     </header>
+
+    <!-- MOBİL ALT GEZİNTİ ÇUBUĞU (5 SEKME) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper-card/95 dark:bg-coal-card/95 backdrop-blur-sm border-t border-paper-border dark:border-coal-border px-2 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" onclick="switchTab('today')" data-tab="today" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors relative">
+          <i data-lucide="sun" class="w-4 h-4 mb-0.5"></i>
+          <span>Bugün</span>
+          <span id="nav-due-badge-mobile" class="hidden absolute top-1 right-2.5 px-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-terracotta text-white text-[9px] font-bold tabular-nums-mono">0</span>
+        </button>
+        <button type="button" onclick="switchTab('curriculum')" data-tab="curriculum" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors">
+          <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i>
+          <span>Müfredat</span>
+        </button>
+        <button type="button" onclick="switchTab('calendar')" data-tab="calendar" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors">
+          <i data-lucide="calendar" class="w-4 h-4 mb-0.5"></i>
+          <span>Takvim</span>
+        </button>
+        <button type="button" onclick="switchTab('curve')" data-tab="curve" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors">
+          <i data-lucide="trending-up" class="w-4 h-4 mb-0.5"></i>
+          <span>Hafıza</span>
+        </button>
+        <button type="button" onclick="switchTab('account')" data-tab="account" class="nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors">
+          <i data-lucide="user" class="w-4 h-4 mb-0.5"></i>
+          <span>Hesap</span>
+        </button>
+      </div>
+    </nav>
 
     <!-- ANA İÇERİK -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
       <!-- ==================== SEKME 1: BUGÜN ==================== -->
       <section id="tab-today" class="tab-panel space-y-6">
-        <!-- Günlük Özet Bandı -->
         <div class="notebook-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <p id="today-date-label" class="text-xs font-medium text-ink-faint tabular-nums-mono uppercase tracking-wider"></p>
@@ -263,7 +278,6 @@
             <p id="tekrar-daily-note" class="text-sm text-ink-muted dark:text-stone-400 mt-1"></p>
           </div>
 
-          <!-- Sade 3 Özet Rakam -->
           <div class="grid grid-cols-3 gap-4 sm:gap-6 w-full sm:w-auto pt-4 sm:pt-0 border-t sm:border-t-0 border-paper-border dark:border-coal-border">
             <div>
               <span class="block text-[11px] font-medium text-ink-faint">Bugün Tekrar</span>
@@ -280,23 +294,21 @@
           </div>
         </div>
 
-        <!-- Yaklaşan 7 Gün Önizlemesi -->
         <div class="notebook-card rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-3">
             <h2 class="font-serif-title text-base font-semibold text-ink dark:text-ink-light">Önümüzdeki 7 Gün</h2>
-            <button onclick="switchTab('calendar')" class="text-xs font-semibold text-terracotta dark:text-terracotta-dark hover:underline">Takvime git →</button>
+            <button type="button" onclick="switchTab('calendar')" class="text-xs font-semibold text-terracotta dark:text-terracotta-dark hover:underline">Takvime git →</button>
           </div>
           <div id="seven-day-strip" class="grid grid-cols-7 gap-2"></div>
         </div>
 
-        <!-- Bugünkü Tekrar Listesi -->
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="font-serif-title text-lg font-semibold text-ink dark:text-ink-light flex items-center gap-2">
               <span>Tekrar Sırası Gelenler</span>
               <span id="today-list-count" class="px-2 py-0.5 text-xs rounded-full bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300 tabular-nums-mono">0</span>
             </h2>
-            <button onclick="switchTab('curriculum')" class="text-xs sm:text-sm font-semibold text-terracotta dark:text-terracotta-dark hover:underline">+ Müfredattan konu ekle</button>
+            <button type="button" onclick="switchTab('curriculum')" class="text-xs sm:text-sm font-semibold text-terracotta dark:text-terracotta-dark hover:underline">+ Müfredattan konu ekle</button>
           </div>
           <div id="today-review-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
@@ -304,48 +316,45 @@
 
       <!-- ==================== SEKME 2: MÜFREDAT ==================== -->
       <section id="tab-curriculum" class="tab-panel hidden space-y-5">
-        <!-- 1. Aşama (TYT) & 2. Aşama (AYT) Sekmeleri -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button onclick="setCurriculumStage('tyt')" id="stage-btn-tyt" class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between">
+          <button type="button" onclick="setCurriculumStage('tyt')" id="stage-btn-tyt" class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">1. Aşama</span>
-              <h2 class="font-serif-title text-lg font-semibold mt-0.5">TYT — 9 ve 10. Sınıf</h2>
-              <p class="text-xs text-ink-muted dark:text-stone-400 mt-0.5">Ortak temel konular</p>
+              <h2 class="font-serif-title text-lg font-semibold mt-0.5">TYT • 9–10. Sınıf</h2>
+              <p class="text-xs text-ink-muted dark:text-stone-400 mt-0.5">Tüm alanlar için ortak konular</p>
             </div>
             <span id="stage-tyt-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums-mono bg-paper-subtle dark:bg-coal-subtle">0/0</span>
           </button>
 
-          <button onclick="setCurriculumStage('ayt')" id="stage-btn-ayt" class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between">
+          <button type="button" onclick="setCurriculumStage('ayt')" id="stage-btn-ayt" class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between">
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-ink-faint">2. Aşama</span>
                 <span id="stage-ayt-field-pill" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark">Sayısal</span>
               </div>
-              <h2 class="font-serif-title text-lg font-semibold mt-0.5">AYT — 11. Sınıf</h2>
+              <h2 class="font-serif-title text-lg font-semibold mt-0.5">AYT • 11. Sınıf</h2>
               <p class="text-xs text-ink-muted dark:text-stone-400 mt-0.5">Seçili alanına ait dersler</p>
             </div>
             <span id="stage-ayt-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums-mono bg-paper-subtle dark:bg-coal-subtle">0/0</span>
           </button>
         </div>
 
-        <!-- Ders Filtreleri & Arama -->
         <div class="notebook-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div id="subject-pills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
 
           <div class="flex flex-col sm:flex-row gap-3">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-ink-faint absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="search-input" type="text" oninput="renderCurriculum()" placeholder="Konu veya ünite ara (ör. Serbest Düşme, Parabol, Entalpi)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border text-sm focus:outline-none focus:border-terracotta" />
+              <input id="search-input" type="text" oninput="renderCurriculum()" placeholder="Konu veya tema ara (ör. Serbest Düşme, Limit Hız, Logaritma)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border text-sm focus:outline-none focus:border-terracotta" />
             </div>
             <div id="tyt-grade-filter" class="flex items-center gap-1 bg-paper-bg dark:bg-coal-bg p-1 rounded-xl border border-paper-border dark:border-coal-border shrink-0">
-              <button onclick="setGradeFilter('all')" data-grade="all" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">Tümü</button>
-              <button onclick="setGradeFilter('9')" data-grade="9" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">9. Sınıf</button>
-              <button onclick="setGradeFilter('10')" data-grade="10" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">10. Sınıf</button>
+              <button type="button" onclick="setGradeFilter('all')" data-grade="all" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">Tümü</button>
+              <button type="button" onclick="setGradeFilter('9')" data-grade="9" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">9. Sınıf</button>
+              <button type="button" onclick="setGradeFilter('10')" data-grade="10" class="grade-btn px-3 py-1 rounded-lg text-xs font-semibold">10. Sınıf</button>
             </div>
           </div>
         </div>
 
-        <!-- Ünite Gruplu Konu Listesi -->
         <div id="curriculum-grouped-list" class="space-y-5"></div>
       </section>
 
@@ -356,9 +365,9 @@
             <div class="flex items-center justify-between mb-5">
               <h2 id="calendar-month-title" class="font-serif-title text-lg font-semibold">Aralık 2026</h2>
               <div class="flex items-center gap-2">
-                <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                <button onclick="goToTodayCalendar()" class="px-3 py-1.5 rounded-lg bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark text-xs font-semibold">Bugün</button>
-                <button onclick="changeCalendarMonth(1)" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button type="button" onclick="goToTodayCalendar()" class="px-3 py-1.5 rounded-lg bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark text-xs font-semibold">Bugün</button>
+                <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-lg border border-paper-border dark:border-coal-border hover:bg-paper-subtle dark:hover:bg-coal-subtle"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
               </div>
             </div>
             <div class="grid grid-cols-7 gap-1 text-center text-xs font-medium text-ink-faint mb-2">
@@ -386,8 +395,8 @@
               </p>
             </div>
             <div class="flex items-center gap-4 text-xs font-medium shrink-0">
-              <span class="flex items-center gap-1.5 text-terracotta dark:text-terracotta-dark"><span class="w-4 h-0.5 border-t-2 border-dashed border-terracotta"></span> Tekrarsız</span>
-              <span class="flex items-center gap-1.5 text-sage dark:text-sage-dark"><span class="w-4 h-1 rounded-full bg-sage"></span> Aralıklı Tekrar</span>
+              <span class="flex items-center gap-1.5 text-terracotta dark:text-terracotta-dark"><span class="w-4 h-0.5 border-t-2 border-dashed border-terracotta"></span> Tekrarsız Unutma</span>
+              <span class="flex items-center gap-1.5 text-sage dark:text-sage-dark"><span class="w-4 h-1 rounded-full bg-sage"></span> Tekrar ile Pekiştirme</span>
             </div>
           </div>
           <div class="w-full overflow-x-auto">
@@ -407,11 +416,9 @@
                 <text x="340" y="266">7.g</text><text x="455" y="266">14.g</text><text x="575" y="266">30.g</text>
                 <text x="680" y="266">60.g</text><text x="765" y="266">90.g</text>
               </g>
-              <!-- Tekrarsız (Terakota kesikli) -->
               <path d="M 56 28 Q 112 180, 235 212 T 765 236" fill="none" stroke="#C4452D" stroke-width="2.2" stroke-dasharray="6 5" />
-              <!-- Aralıklı Tekrar (Ferah Adaçayı Yeşili) -->
               <path d="M 56 28 Q 98 102, 145 110 L 145 28 Q 190 88, 235 94 L 235 28 Q 285 76, 340 80 L 340 28 Q 395 66, 455 70 L 455 28 Q 515 58, 575 62 L 575 28 Q 625 50, 680 54 L 680 28 Q 725 44, 765 46" fill="none" stroke="#3D7A64" stroke-width="2.8" stroke-linejoin="round" />
-              <g fill="#3D7A64" stroke="#FFFDF8" stroke-width="2">
+              <g fill="#3D7A64" stroke="#FFFDF9" stroke-width="2">
                 <circle cx="145" cy="28" r="4.5" /><circle cx="235" cy="28" r="4.5" /><circle cx="340" cy="28" r="4.5" />
                 <circle cx="455" cy="28" r="4.5" /><circle cx="575" cy="28" r="4.5" /><circle cx="680" cy="28" r="4.5" />
               </g>
@@ -419,7 +426,6 @@
           </div>
         </div>
 
-        <!-- Ders Bazlı İlerleme -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="notebook-card rounded-2xl p-5 sm:p-6">
             <h3 class="font-serif-title text-base font-semibold mb-4">1. Aşama (TYT) Ders İlerlemesi</h3>
@@ -431,6 +437,53 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== SEKME 5: HESAP VE AYARLAR ==================== -->
+      <section id="tab-account" class="tab-panel hidden">
+        <div class="max-w-2xl mx-auto notebook-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-paper-border dark:border-coal-border pb-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif-title text-xl font-semibold">Hesap ve Ayarlar</h2>
+              <p id="account-email-text" class="text-xs text-ink-faint mt-1"></p>
+            </div>
+            <span id="account-mode-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark">Yerel Mod</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted dark:text-stone-300 mb-1.5">Ad Soyad</label>
+            <div class="flex gap-2">
+              <input id="account-name-input" type="text" class="flex-1 px-3.5 py-2.5 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border text-sm focus:outline-none focus:border-terracotta" />
+              <button type="button" onclick="saveProfileName()" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition-colors">Kaydet</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink-muted dark:text-stone-300 mb-2">YKS Alanın</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="changeYksField('SAY')" data-field-btn="SAY" class="field-select-btn p-3 rounded-xl border text-left text-xs font-semibold">Sayısal (SAY)</button>
+              <button type="button" onclick="changeYksField('EA')" data-field-btn="EA" class="field-select-btn p-3 rounded-xl border text-left text-xs font-semibold">Eşit Ağırlık (EA)</button>
+              <button type="button" onclick="changeYksField('SOZ')" data-field-btn="SOZ" class="field-select-btn p-3 rounded-xl border text-left text-xs font-semibold">Sözel (SÖZ)</button>
+              <button type="button" onclick="changeYksField('DIL')" data-field-btn="DIL" class="field-select-btn p-3 rounded-xl border text-left text-xs font-semibold">Dil (DİL)</button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-paper-border dark:border-coal-border space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="loadDemoData()" class="px-3.5 py-2 rounded-xl bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark text-xs font-semibold hover:opacity-85 transition-opacity">Örnek Demo Verisi Yükle</button>
+              <button type="button" onclick="exportData()" class="px-3.5 py-2 rounded-xl bg-paper-subtle dark:bg-coal-subtle text-xs font-semibold hover:opacity-80 transition-opacity">Verileri Yedekle (JSON)</button>
+              <label class="px-3.5 py-2 rounded-xl bg-paper-subtle dark:bg-coal-subtle text-xs font-semibold hover:opacity-80 cursor-pointer transition-opacity">
+                Yedekten Yükle
+                <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+              <button type="button" onclick="openModal('modal-reset-confirm')" class="px-3.5 py-2 rounded-xl border border-terracotta/40 text-terracotta dark:text-terracotta-dark text-xs font-semibold hover:bg-terracotta-tint/50 dark:hover:bg-terracotta/15 transition-colors">Tüm İlerlemeyi Sıfırla</button>
+              <button type="button" onclick="handleSignOut()" class="px-4 py-2 rounded-xl bg-ink dark:bg-ink-light text-white dark:text-ink text-xs font-semibold hover:opacity-90 transition-opacity">Çıkış Yap</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -438,59 +491,19 @@
   <!-- MODALLAR                                                              -->
   <!-- ===================================================================== -->
 
-  <!-- ALAN SEÇİM MODALI (Hızlı giriş / ilk kurulum) -->
+  <!-- ALAN SEÇİM MODALI -->
   <div id="modal-field-pick" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4">
     <div class="notebook-card rounded-2xl max-w-md w-full p-6">
       <h3 class="font-serif-title text-lg font-semibold">YKS Alanını Seç</h3>
       <p class="text-xs text-ink-muted dark:text-stone-400 mt-1">Seçimine göre 11. sınıf (AYT) dersleri ve istatistikler otomatik düzenlenir.</p>
       <div class="grid grid-cols-2 gap-2.5 mt-4">
-        <button onclick="completeQuickStart('SAY')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Sayısal (SAY)</div><div class="text-[11px] text-ink-faint mt-0.5">Mat, Fiz, Kim, Biy</div></button>
-        <button onclick="completeQuickStart('EA')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Eşit Ağırlık (EA)</div><div class="text-[11px] text-ink-faint mt-0.5">Mat, Edb, Tar, Coğ</div></button>
-        <button onclick="completeQuickStart('SOZ')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Sözel (SÖZ)</div><div class="text-[11px] text-ink-faint mt-0.5">Edb, Tar, Coğ, Fel, Din</div></button>
-        <button onclick="completeQuickStart('DIL')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Dil (DİL)</div><div class="text-[11px] text-ink-faint mt-0.5">11. Sınıf İngilizce</div></button>
+        <button type="button" onclick="completeQuickStart('SAY')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Sayısal (SAY)</div><div class="text-[11px] text-ink-faint mt-0.5">Mat, Fiz, Kim, Biy</div></button>
+        <button type="button" onclick="completeQuickStart('EA')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Eşit Ağırlık (EA)</div><div class="text-[11px] text-ink-faint mt-0.5">Mat, Edb, Tar, Coğ</div></button>
+        <button type="button" onclick="completeQuickStart('SOZ')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Sözel (SÖZ)</div><div class="text-[11px] text-ink-faint mt-0.5">Edb, Tar, Coğ, Fel, Din</div></button>
+        <button type="button" onclick="completeQuickStart('DIL')" class="p-3.5 rounded-xl border border-paper-border dark:border-coal-border hover:border-terracotta text-left transition-colors"><div class="font-semibold text-sm">Dil (DİL)</div><div class="text-[11px] text-ink-faint mt-0.5">11. Sınıf İngilizce</div></button>
       </div>
       <div class="mt-4 flex justify-end">
-        <button onclick="closeModal('modal-field-pick')" class="px-4 py-1.5 text-xs font-medium text-ink-muted">İptal</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROFİL / AYARLAR MODALI -->
-  <div id="modal-profile" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4">
-    <div class="notebook-card rounded-2xl max-w-md w-full p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-serif-title text-lg font-semibold">Hesap ve Ayarlar</h3>
-          <p id="profile-email-text" class="text-xs text-ink-faint mt-0.5"></p>
-        </div>
-        <button onclick="closeModal('modal-profile')" class="p-1 text-ink-faint hover:text-ink">✕</button>
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-ink-muted dark:text-stone-300 mb-1.5">Ad Soyad</label>
-        <div class="flex gap-2">
-          <input id="profile-name-input" type="text" class="flex-1 px-3 py-2 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border text-sm focus:outline-none focus:border-terracotta" />
-          <button onclick="saveProfileName()" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold">Kaydet</button>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-ink-muted dark:text-stone-300 mb-2">YKS Alanın</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="changeYksField('SAY')" data-field-btn="SAY" class="field-select-btn p-2.5 rounded-xl border text-left text-xs font-semibold">Sayısal (SAY)</button>
-          <button onclick="changeYksField('EA')" data-field-btn="EA" class="field-select-btn p-2.5 rounded-xl border text-left text-xs font-semibold">Eşit Ağırlık (EA)</button>
-          <button onclick="changeYksField('SOZ')" data-field-btn="SOZ" class="field-select-btn p-2.5 rounded-xl border text-left text-xs font-semibold">Sözel (SÖZ)</button>
-          <button onclick="changeYksField('DIL')" data-field-btn="DIL" class="field-select-btn p-2.5 rounded-xl border text-left text-xs font-semibold">Dil (DİL)</button>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-paper-border dark:border-coal-border flex flex-wrap gap-2">
-        <button onclick="exportData()" class="px-3 py-2 rounded-xl bg-paper-subtle dark:bg-coal-subtle text-xs font-semibold hover:opacity-80">Verileri Yedekle (JSON)</button>
-        <label class="px-3 py-2 rounded-xl bg-paper-subtle dark:bg-coal-subtle text-xs font-semibold hover:opacity-80 cursor-pointer">
-          Yedekten Yükle
-          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
-        </label>
-        <button onclick="handleSignOut()" class="px-3.5 py-2 rounded-xl bg-ink dark:bg-ink-light text-white dark:text-ink text-xs font-semibold ml-auto">Çıkış Yap</button>
+        <button type="button" onclick="closeModal('modal-field-pick')" class="px-4 py-1.5 text-xs font-medium text-ink-muted">İptal</button>
       </div>
     </div>
   </div>
@@ -503,50 +516,56 @@
           <span id="rev-meta" class="text-xs font-semibold text-terracotta dark:text-terracotta-dark"></span>
           <h3 id="rev-title" class="font-serif-title text-lg font-semibold mt-0.5">Konu</h3>
         </div>
-        <button onclick="closeModal('modal-review')" class="p-1 text-ink-faint">✕</button>
+        <button type="button" onclick="closeModal('modal-review')" class="p-1 text-ink-faint">✕</button>
       </div>
 
       <p class="text-xs text-ink-muted dark:text-stone-400 mt-4 mb-3">Bu konuyu ne kadar iyi hatırladın?</p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="submitReview('forgot')" class="p-3 rounded-xl border border-terracotta/40 bg-terracotta-tint/60 dark:bg-terracotta/15 hover:border-terracotta text-left">
+        <button type="button" onclick="submitReview('forgot')" class="p-3 rounded-xl border border-terracotta/40 bg-terracotta-tint/60 dark:bg-terracotta/15 hover:border-terracotta text-left">
           <div class="text-sm font-semibold text-terracotta dark:text-terracotta-dark">Unuttum</div>
           <div id="rev-prev-forgot" class="text-[11px] text-ink-muted dark:text-stone-400 tabular-nums-mono mt-0.5">+1 gün</div>
         </button>
-        <button onclick="submitReview('hard')" class="p-3 rounded-xl border border-mustard/40 bg-mustard-tint/60 dark:bg-mustard/15 hover:border-mustard text-left">
+        <button type="button" onclick="submitReview('hard')" class="p-3 rounded-xl border border-mustard/40 bg-mustard-tint/60 dark:bg-mustard/15 hover:border-mustard text-left">
           <div class="text-sm font-semibold text-mustard">Zorlandım</div>
           <div id="rev-prev-hard" class="text-[11px] text-ink-muted dark:text-stone-400 tabular-nums-mono mt-0.5">+1 gün</div>
         </button>
-        <button onclick="submitReview('good')" class="p-3 rounded-xl border border-sage/40 bg-sage-tint/60 dark:bg-sage/15 hover:border-sage text-left">
+        <button type="button" onclick="submitReview('good')" class="p-3 rounded-xl border border-sage/40 bg-sage-tint/60 dark:bg-sage/15 hover:border-sage text-left">
           <div class="text-sm font-semibold text-sage dark:text-sage-dark">Hatırladım</div>
           <div id="rev-prev-good" class="text-[11px] text-ink-muted dark:text-stone-400 tabular-nums-mono mt-0.5">+3 gün</div>
         </button>
-        <button onclick="submitReview('easy')" class="p-3 rounded-xl border border-paper-border dark:border-coal-border bg-paper-subtle/60 dark:bg-coal-subtle hover:border-ink text-left">
+        <button type="button" onclick="submitReview('easy')" class="p-3 rounded-xl border border-paper-border dark:border-coal-border bg-paper-subtle/60 dark:bg-coal-subtle hover:border-ink text-left">
           <div class="text-sm font-semibold text-ink dark:text-ink-light">Çok Kolay</div>
-          <div id="rev-prev-easy" class="text-[11px] text-ink-muted dark:text-stone-400 tabular-nums-mono mt-0.5">+4 gün</div>
+          <div id="rev-prev-easy" class="text-[11px] text-ink-muted dark:text-stone-400 tabular-nums-mono mt-0.5">+7 gün</div>
         </button>
       </div>
     </div>
   </div>
 
+  <!-- SIFIRLAMA ONAY MODALI -->
+  <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4">
+    <div class="notebook-card rounded-2xl max-w-sm w-full p-6">
+      <h3 class="font-serif-title text-lg font-semibold">İlerlemeyi Sıfırla</h3>
+      <p class="text-xs text-ink-muted dark:text-stone-400 mt-2 leading-relaxed">
+        Tüm çalışılmış konuların ve tekrar takvimin silinecek. Bu işlem geri alınamaz. Devam etmek istiyor musun?
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-reset-confirm')" class="px-4 py-2 rounded-xl text-xs font-semibold text-ink-muted hover:bg-paper-subtle dark:hover:bg-coal-subtle">Vazgeç</button>
+        <button type="button" onclick="confirmResetAllProgress()" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
   <!-- BİLDİRİM (TOAST) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center px-4 py-2.5 rounded-xl bg-ink dark:bg-ink-light text-white dark:text-ink text-xs font-medium shadow-lg">
+  <div id="toast" class="fixed bottom-20 md:bottom-5 right-5 z-50 hidden items-center px-4 py-2.5 rounded-xl bg-ink dark:bg-ink-light text-white dark:text-ink text-xs font-medium shadow-lg">
     <span id="toast-msg"></span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT + FIREBASE KATMANI                                         -->
+  <!-- STANDART SENKRON JAVASCRIPT (HİÇBİR AĞ İSTEĞİNE BAĞLI DEĞİL)          -->
   <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider,
-      signOut, updateProfile, sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     // =========================================================================
-    // 1. CANLI FIREBASE YAPILANDIRMASI (tekrar-app)
+    // 1. SABİTLER VE DURUM DEĞİŞKENLERİ
     // =========================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDFVmhSY-1IiWultmbOVu-jtUDIR_cYwL8",
@@ -558,426 +577,25 @@
       measurementId: "G-G7DWPG2JL6"
     };
 
-    const USE_FIREBASE = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    const INTERVALS = [1, 3, 7, 14, 30, 60, 90];
+    const FIELD_NAMES = { SAY: "Sayısal", EA: "Eşit Ağırlık", SOZ: "Sözel", DIL: "Dil" };
+    const USERS_KEY = "tekrar_v3_local_users";
+    const SESSION_KEY = "tekrar_v3_active_session";
+
+    let fbReady = false;
     let fbAuth = null;
     let fbDb = null;
+    let fbAuthMod = null;
+    let fbFsMod = null;
+    let fbAnalytics = null;
+    let fbAnalyticsMod = null;
 
-    if (USE_FIREBASE) {
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        fbAuth = getAuth(app);
-        fbDb = getFirestore(app);
-      } catch (e) {
-        console.warn("Firebase başlatılamadı:", e);
-      }
-    }
-
-    // =========================================================================
-    // 2. BİLİMSEL TEKRAR SABİTLERİ & YEREL VERİTABANI ANAHTARLARI
-    // =========================================================================
-    const INTERVALS = [1, 3, 7, 14, 30, 60, 90];
-    const FIELD_NAMES = { SAY: 'Sayısal', EA: 'Eşit Ağırlık', SOZ: 'Sözel', DIL: 'Dil' };
-    const USERS_KEY = 'tekrar_v1_local_users';
-    const SESSION_KEY = 'tekrar_v1_active_session';
-
-    // =========================================================================
-    // 3. GÜNCEL TÜRKİYE YÜZYILI MAARİF MODELİ MÜFREDATI (9, 10, 11. SINIF)
-    // =========================================================================
-    function buildCurriculum() {
-      const list = [];
-      let idNum = 1;
-      const add = (stage, grade, subject, fields, units) => {
-        for (const [unit, topics] of Object.entries(units)) {
-          for (const title of topics) {
-            list.push({ id: `${stage}-${grade}-${idNum++}`, stage, grade, subject, fields, unit, title });
-          }
-        }
-      };
-
-      const ALL = ['SAY', 'EA', 'SOZ', 'DIL'];
-
-      // --- FİZİK (2026-2027 MAARİF MODELİ — GÜNCELLENMİŞ) ---
-      add('tyt', 9, 'Fizik', ALL, {
-        'Fizik Bilimi ve Kariyer Keşfi': [
-          'Fizik Bilimi ve Alt Dalları',
-          'Fizik Bilimine Yön Verenler ve Kariyer Keşfi'
-        ],
-        'Kuvvet ve Hareket': [
-          'Temel ve Türetilmiş Nicelikler',
-          'Skaler ve Vektörel Nicelikler ve Vektörler',
-          'Doğadaki Temel Kuvvetler',
-          'Hareket ve Hareket Türleri (Konum, Yer Değiştirme, Hız, İvme)'
-        ],
-        'Akışkanlar': [
-          'Katı ve Sıvılarda Basınç',
-          'Açık Hava Basıncı',
-          'Kaldırma Kuvveti',
-          'Bernoulli İlkesi'
-        ],
-        'Enerji': [
-          'İç Enerji, Isı ve Sıcaklık İlişkisi',
-          'Öz Isı, Isı Sığası ve Sıcaklık Değişimi',
-          'Hâl Değişimi ve Isıl Denge',
-          'Isı Aktarım Yolları ve Isı İletim Hızı'
-        ]
-      });
-
-      add('tyt', 10, 'Fizik', ALL, {
-        'Kuvvet ve Hareket': [
-          'Yatay Doğrultuda Sabit Hızlı Hareket',
-          'Bir Boyutta Sabit İvmeli Hareket ve Hareket Grafikleri'
-        ],
-        'Enerji': [
-          'İş, Enerji ve Güç',
-          'Enerji Biçimleri ve Mekanik Enerjinin Korunumu',
-          'Enerji Kaynakları'
-        ],
-        'Elektrik': [
-          'Elektrik Akımı ve Basit Elektrik Devreleri',
-          'Ohm Yasası',
-          'Dirençlerin Bağlanması',
-          'Üreteçlerin Bağlanması',
-          'Elektrik Güvenliği ve Topraklamanın Önemi'
-        ],
-        'Dalgalar': [
-          'Periyodik Hareketler ve Dalgaların Temel Kavramları',
-          'Dalgaların Sınıflandırılması ve Yayılma Sürati',
-          'Su Dalgalarında Yansıma ve Kırılma',
-          'Rezonans ve Deprem'
-        ]
-      });
-
-      // 11. Sınıf Fizik (Atışlar ve Optik burada; Tork-Denge, Basit Makineler, İtme-Momentum YOK)
-      add('ayt', 11, 'Fizik', ['SAY'], {
-        'Kuvvet ve Hareket': [
-          'Vektörler ve Bağıl Hareket',
-          'Newton\'ın Hareket Yasaları ve Serbest Cisim Diyagramı',
-          'Statik ve Kinetik Sürtünme Kuvveti',
-          'Limit Hız',
-          'Serbest Düşme ve Düşey Atış Hareketi',
-          'İki Boyutta Sabit İvmeli Hareket (Yatay ve Eğik Atış)',
-          'Düzgün Çembersel Hareket'
-        ],
-        'Elektrik ve Manyetizma': [
-          'Elektriksel Kuvvet (Coulomb Yasası)',
-          'Elektriksel Alan ve Faraday Kafesi',
-          'Mıknatıslar ve Akım Geçen Telin/Makaranın Manyetik Alanı',
-          'Elektromıknatıslar ve Manyetik Kuvvet',
-          'Manyetik Akı, İndüksiyon Akımı ve Alternatif Akım',
-          'Transformatörler'
-        ],
-        'Optik': [
-          'Işık Şiddeti, Işık Akısı ve Aydınlanma',
-          'Düzlem Aynalar',
-          'Küresel Aynalar ve Görüntü Oluşumu',
-          'Işığın Kırılması (Snell Yasası) ve Görünür Derinlik',
-          'Tam Yansıma ve Fiber Optik',
-          'Prizmalar ve Merceklerde Görüntü Oluşumu'
-        ]
-      });
-
-      // --- MATEMATİK ---
-      add('tyt', 9, 'Matematik', ALL, {
-        'Sayılar': [
-          'Gerçek Sayıların Özellikleri',
-          'Üslü İfadeler',
-          'Köklü İfadeler',
-          'Gerçek Sayı Aralıkları ve Kümeler',
-          'Sayısal İşlemler ve Özdeşlikler'
-        ],
-        'Nicelikler ve Değişimler': [
-          'Doğrusal Fonksiyonlar',
-          'Mutlak Değer Fonksiyonları',
-          'Doğrusal Denklem ve Eşitsizlikler',
-          'Doğrusal Denklem Sistemleri'
-        ],
-        'Algoritma ve Geometri': [
-          'Algoritmik Doğal Dil ve Akış Şemaları',
-          'Temel Geometrik Kavramlar ve Üçgenlerde Eşlik-Benzerlik',
-          'Üçgenlerde Trigonometrik Oranlar'
-        ],
-        'Veri ve Olasılık': [
-          'Tek Nicel Değişkenli Veri Dağılımları',
-          'Olasılık ve Deneysel-Teorik Olasılık'
-        ]
-      });
-
-      add('tyt', 10, 'Matematik', ALL, {
-        'Geometri ve Trigonometri': [
-          'Dik Üçgende Trigonometrik Oranlar ve Özdeşlikler',
-          'Sinüs ve Kosinüs Teoremleri',
-          'Üçgende Yardımcı Elemanlar ve Alan',
-          'Çemberde Açılar',
-          'Çemberde Uzunluk ve Dairede Alan'
-        ],
-        'Fonksiyonlar ve Denklemler': [
-          'Karesel Fonksiyonlar (Parabol)',
-          'Kareköklü Fonksiyonlar',
-          'Rasyonel Fonksiyonlar',
-          'Ters Fonksiyonlar',
-          'İkinci Dereceden Denklemler',
-          'İkinci Dereceden Eşitsizlikler'
-        ],
-        'Sayma ve Olasılık': [
-          'Sayma Yöntemleri, Permütasyon ve Kombinasyon',
-          'Binom Açılımı',
-          'İki Kategorik Değişkenli Veri ve Koşullu Olasılık'
-        ]
-      });
-
-      add('ayt', 11, 'Matematik', ['SAY', 'EA'], {
-        'Trigonometri': [
-          'Trigonometrik Fonksiyonlar ve Birim Çember',
-          'Trigonometrik Özdeşlikler ve Toplam-Fark Formülleri',
-          'Ters Trigonometrik Fonksiyonlar ve Denklemler'
-        ],
-        'Analitik Geometri ve Katı Cisimler': [
-          'Analitik Düzlemde Doğru İncelemesi',
-          'Çemberin Analitik İncelenmesi',
-          'Katı Cisimler (Prizma, Piramit, Silindir, Koni, Küre)'
-        ],
-        'Üstel, Logaritma ve Diziler': [
-          'Üstel Fonksiyonlar',
-          'Logaritma Fonksiyonu ve Özellikleri',
-          'Üstel ve Logaritmik Denklem-Eşitsizlikler',
-          'Diziler (Aritmetik ve Geometrik Diziler)'
-        ]
-      });
-
-      // --- KİMYA ---
-      add('tyt', 9, 'Kimya', ALL, {
-        'Etkileşim ve Çeşitlilik': [
-          'Kimya Bilimi ve Laboratuvar Güvenliği',
-          'Atom Teorileri ve Atomun Yapısı',
-          'Periyodik Sistem ve Periyodik Özellikler',
-          'Güçlü Etkileşimler (İyonik, Kovalent, Metalik Bağ)',
-          'Zayıf Etkileşimler ve Maddenin Fiziksel Halleri',
-          'Sürdürülebilirlik ve Nanoteknoloji'
-        ]
-      });
-      add('tyt', 10, 'Kimya', ALL, {
-        'Tepkimeler, Gazlar ve Çözeltiler': [
-          'Kimyasal Tepkimeler ve Denklemler',
-          'Mol Kavramı',
-          'Kimyasal Hesaplamalar ve Stokiyometri',
-          'Gaz Yasaları ve İdeal Gaz Denklemi',
-          'Karışımlar ve Çözünme Süreci',
-          'Derişim Birimleri ve Koligatif Özellikler'
-        ]
-      });
-      add('ayt', 11, 'Kimya', ['SAY'], {
-        'Modern Atom, Enerji ve Denge': [
-          'Modern Atom Teorisi ve Kuantum Sayıları',
-          'Periyodik Özellikler ve Yükseltgenme Basamakları',
-          'Kimyasal Tepkimelerde Enerji (Entalpi)',
-          'Kimyasal Tepkimelerde Hız',
-          'Kimyasal Denge',
-          'Sulu Çözeltilerde Asit-Baz Dengesi',
-          'Çözünürlük Dengesi (Kçç)'
-        ]
-      });
-
-      // --- BİYOLOJİ ---
-      add('tyt', 9, 'Biyoloji', ALL, {
-        'Yaşam ve Organizasyon': [
-          'Yaşam Bilimi Biyoloji ve Canlıların Ortak Özellikleri',
-          'Canlıların Temel Bileşenleri (İnorganik ve Organik)',
-          'Hücrenin Yapısı ve Organeller',
-          'Hücre Zarından Madde Geçişleri',
-          'Canlıların Sınıflandırılması ve Biyoçeşitlilik'
-        ]
-      });
-      add('tyt', 10, 'Biyoloji', ALL, {
-        'Enerji, Ekoloji ve Kalıtım': [
-          'Enerji Dönüşümleri ve ATP',
-          'Fotosentez ve Kemosentez',
-          'Hücresel Solunum ve Fermantasyon',
-          'Ekosistem Ekolojisi ve Madde Döngüleri',
-          'Mitoz ve Eşeysiz Üreme',
-          'Mayoz ve Eşeyli Üreme',
-          'Kalıtımın Temel İlkeleri'
-        ]
-      });
-      add('ayt', 11, 'Biyoloji', ['SAY'], {
-        'İnsan Fizyolojisi ve Ekoloji': [
-          'Sinir Sistemi ve Duyu Organları',
-          'Endokrin Sistem',
-          'Destek ve Hareket Sistemi',
-          'Sindirim Sistemi',
-          'Dolaşım ve Bağışıklık Sistemi',
-          'Solunum Sistemi',
-          'Üriner (Boşaltım) Sistem',
-          'Üreme Sistemi ve Embriyonik Gelişim',
-          'Komünite ve Popülasyon Ekolojisi'
-        ]
-      });
-
-      // --- TÜRK DİLİ VE EDEBİYATI ---
-      add('tyt', 9, 'Türk Dili ve Edebiyatı', ALL, {
-        'Anlam, Yazım ve Türler': [
-          'Sözcükte ve Cümlede Anlam',
-          'Paragrafta Anlam ve Yapı',
-          'Ses Bilgisi',
-          'Yazım Kuralları',
-          'Noktalama İşaretleri',
-          'Sözcük Türleri (İsim, Sıfat, Zamir, Zarf)',
-          'Şiir ve Hikâye İncelemesi'
-        ]
-      });
-      add('tyt', 10, 'Türk Dili ve Edebiyatı', ALL, {
-        'Dil Bilgisi ve Edebî Gelenek': [
-          'Sözcükte Yapı ve Ekler',
-          'Fiiller, Fiilimsiler ve Fiilde Çatı',
-          'Cümlenin Ögeleri',
-          'Cümle Türleri',
-          'Anlatım Bozuklukları',
-          'Destan, Efsane, Masal ve Halk Edebiyatı',
-          'Divan Edebiyatı Nazım Biçimleri'
-        ]
-      });
-      add('ayt', 11, 'Türk Dili ve Edebiyatı', ['EA', 'SOZ'], {
-        'Dönemler ve Akımlar': [
-          'Tanzimat Dönemi Edebiyatı',
-          'Servetifünun ve Fecriati Edebiyatı',
-          'Millî Edebiyat Dönemi',
-          'Cumhuriyet Dönemi Şiiri',
-          'Cumhuriyet Dönemi Roman ve Hikâyesi',
-          'Edebi Akımlar',
-          'Tiyatro, Makale, Sohbet, Fıkra ve Eleştiri'
-        ]
-      });
-
-      // --- TARİH ---
-      add('tyt', 9, 'Tarih', ALL, {
-        'İlk ve Orta Çağ': [
-          'Tarih Bilimi ve Zaman',
-          'Eski Çağ Medeniyetleri',
-          'İlk Türk Devletleri',
-          'İslam Tarihi ve Medeniyeti',
-          'Türk-İslam Devletleri'
-        ]
-      });
-      add('tyt', 10, 'Tarih', ALL, {
-        'Selçuklu ve Osmanlı': [
-          'Türkiye Selçuklu Devleti ve Anadolu\'nun Türkleşmesi',
-          'Osmanlı Devleti Kuruluş Dönemi',
-          'Osmanlı Yükselme ve Dünya Gücü Dönemi',
-          'Osmanlı Kültür, Yönetim ve Toplum Yapısı'
-        ]
-      });
-      add('ayt', 11, 'Tarih', ['EA', 'SOZ'], {
-        'Değişen Dünya ve Osmanlı': [
-          'Değişen Dünya Dengeleri Karşısında Osmanlı Siyaseti (1595-1774)',
-          'Avrupa\'da Değişim Çağı (Aydınlanma, Sanayi, Fransız İhtilali)',
-          'Osmanlı\'da Islahatlar ve Demokratikleşme',
-          'XIX. Yüzyılda Uluslararası İlişkiler ve Denge Siyaseti',
-          'Sermaye, Emek ve Gündelik Hayatın Değişimi'
-        ]
-      });
-
-      // --- COĞRAFYA ---
-      add('tyt', 9, 'Coğrafya', ALL, {
-        'Mekân, İklim ve Nüfus': [
-          'Coğrafyanın Doğası ve Mekânsal Bilgi Teknolojileri',
-          'Harita Okuryazarlığı ve İzohipsler',
-          'Atmosfer, İklim Elemanları ve İklim Tipleri',
-          'Türkiye\'nin İklimi ve Bitki Örtüsü',
-          'Nüfus ve Yerleşme'
-        ]
-      });
-      add('tyt', 10, 'Coğrafya', ALL, {
-        'Doğal Sistemler ve Afetler': [
-          'Dünya\'nın Tektonik Oluşumu ve İç Kuvvetler',
-          'Dış Kuvvetler ve Yeryüzü Şekilleri',
-          'Su Kaynakları ve Toprak Tipleri',
-          'Afetler ve Afet Yönetimi',
-          'Ekonomik Faaliyetler ve Ulaşım'
-        ]
-      });
-      add('ayt', 11, 'Coğrafya', ['EA', 'SOZ'], {
-        'Ekosistem ve Ekonomi': [
-          'Biyoçeşitlilik, Biyomlar ve Madde Döngüleri',
-          'Nüfus Politikaları ve Şehirlerin Fonksiyonları',
-          'Türkiye\'de Tarım, Hayvancılık, Maden ve Enerji',
-          'Türkiye\'de Sanayi, Ticaret ve Turizm',
-          'Küresel Ticaret, Uluslararası Örgütler ve Çevre'
-        ]
-      });
-
-      // --- FELSEFE ---
-      add('tyt', 10, 'Felsefe', ALL, {
-        'Temel Felsefe Disiplinleri': [
-          'Felsefenin Doğası ve Felsefi Düşünme',
-          'Varlık Felsefesi (Ontoloji)',
-          'Bilgi Felsefesi (Epistemoloji)',
-          'Bilim Felsefesi',
-          'Ahlak, Din, Siyaset ve Sanat Felsefesi'
-        ]
-      });
-      add('ayt', 11, 'Felsefe', ['SOZ'], {
-        'Felsefe Tarihi': [
-          'MÖ 6. Yüzyıl - MS 2. Yüzyıl Antik Çağ Felsefesi',
-          'MS 2. Yüzyıl - MS 15. Yüzyıl Orta Çağ Felsefesi',
-          '15-17. Yüzyıl Rönesans ve Modern Felsefe',
-          '18-19. Yüzyıl Aydınlanma Felsefesi',
-          '20. Yüzyıl Çağdaş Felsefe'
-        ]
-      });
-
-      // --- DİN KÜLTÜRÜ ---
-      add('tyt', 9, 'Din Kültürü', ALL, {
-        'İnanç ve Değerler': [
-          'İnanç, İslam ve İbadet',
-          'Değerler ve Ahlak',
-          'Gönül Coğrafyamız ve İslam Medeniyeti'
-        ]
-      });
-      add('tyt', 10, 'Din Kültürü', ALL, {
-        'Din ve Hayat': [
-          'Allah-İnsan İlişkisi',
-          'Hz. Muhammed ve Gençlik',
-          'Din ve Hayat',
-          'İslam Düşüncesinde Yorumlar'
-        ]
-      });
-      add('ayt', 11, 'Din Kültürü', ['SOZ'], {
-        'İnanç ve Dinler': [
-          'Dünya ve Ahiret',
-          'Kur\'an\'a Göre Hz. Muhammed',
-          'Kur\'an\'da Bazı Kavramlar',
-          'İnançla İlgili Felsefi Yaklaşımlar',
-          'Yahudilik ve Hristiyanlık'
-        ]
-      });
-
-      // --- YABANCI DİL / İNGİLİZCE (YDT) ---
-      add('ayt', 11, 'İngilizce (YDT)', ['DIL'], {
-        'Dil Bilgisi ve Okuma': [
-          'Tenses & Modals',
-          'Passive Voice & Causatives',
-          'Conditionals & Wish Clauses',
-          'Relative Clauses & Noun Clauses',
-          'Gerunds, Infinitives & Participles',
-          'Conjunctions & Transitions',
-          'Cloze Test & Reading Comprehension',
-          'Vocabulary & Phrasal Verbs'
-        ]
-      });
-
-      return list;
-    }
-
-    const ALL_TOPICS = buildCurriculum();
-
-    // =========================================================================
-    // 4. UYGULAMA DURUMU VE YEREL / BULUT HESAP YÖNETİMİ
-    // =========================================================================
-    let activeUser = null; // { id, email, name, field, theme, progress }
-    let authMode = 'login';
-    let currentTab = 'today';
-    let curriculumStage = 'tyt';
-    let filterSubject = 'all';
-    let filterGrade = 'all';
+    let activeUser = null;
+    let authMode = "login";
+    let currentTab = "today";
+    let curriculumStage = "tyt";
+    let filterSubject = "all";
+    let filterGrade = "all";
     let activeTopicId = null;
     let quickStartPendingName = null;
     let pendingFirebaseUser = null;
@@ -987,49 +605,649 @@
     let calMonth = nowObj.getMonth();
     let selectedCalDate = formatDateISO(nowObj);
 
+    // =========================================================================
+    // 2. 2026-2027 TÜRKİYE YÜZYILI MAARİF MODELİ MÜFREDATI (9, 10, 11. SINIF)
+    // =========================================================================
+    function buildCurriculum() {
+      const list = [];
+      let idNum = 1;
+      const add = (stage, grade, subject, fields, units) => {
+        for (const [unit, topics] of Object.entries(units)) {
+          for (const title of topics) {
+            list.push({
+              id: stage + "-" + grade + "-" + (idNum++),
+              stage: stage,
+              grade: grade,
+              subject: subject,
+              fields: fields,
+              unit: unit,
+              title: title
+            });
+          }
+        }
+      };
+
+      const ALL = ["SAY", "EA", "SOZ", "DIL"];
+
+      // ==================== 1. AŞAMA (TYT • 9 VE 10. SINIF) ====================
+
+      // --- MATEMATİK (TYT) ---
+      add("tyt", 9, "Matematik", ALL, {
+        "Sayılar": [
+          "Gerçek Sayıların Özellikleri",
+          "Üslü Sayılar",
+          "Köklü Sayılar",
+          "Gerçek Sayı Aralıkları ve Kümeler",
+          "Özdeşlikler ve Çarpanlara Ayırma"
+        ],
+        "Nicelikler ve Değişimler": [
+          "Doğrusal Fonksiyonlar",
+          "Mutlak Değer Fonksiyonları",
+          "Doğrusal Denklem ve Eşitsizlikler",
+          "Doğrusal Denklem Sistemleri"
+        ],
+        "Geometri ve Algoritma": [
+          "Algoritma ve Akış Şemaları",
+          "Üçgenlerde Eşlik ve Benzerlik",
+          "Üçgenlerde Trigonometrik Oranlar"
+        ],
+        "Veri ve Olasılık": [
+          "Tek Nicel Değişkenli Veri Dağılımları",
+          "Deneysel ve Teorik Olasılık"
+        ]
+      });
+
+      add("tyt", 10, "Matematik", ALL, {
+        "Geometri ve Trigonometri": [
+          "Dik Üçgende Trigonometrik Oranlar",
+          "Sinüs ve Kosinüs Teoremleri",
+          "Üçgende Yardımcı Elemanlar ve Alan",
+          "Çemberde Açılar",
+          "Çemberde Uzunluk ve Dairede Alan"
+        ],
+        "Fonksiyonlar ve Denklemler": [
+          "Karesel Fonksiyonlar (Parabol)",
+          "Kareköklü Fonksiyonlar",
+          "Rasyonel Fonksiyonlar",
+          "Ters Fonksiyonlar",
+          "İkinci Dereceden Denklemler",
+          "İkinci Dereceden Eşitsizlikler"
+        ],
+        "Sayma ve Olasılık": [
+          "Sayma Kuralları",
+          "Permütasyon ve Kombinasyon",
+          "Binom Açılımı",
+          "Koşullu Olasılık"
+        ]
+      });
+
+      // --- FİZİK (TYT) ---
+      add("tyt", 9, "Fizik", ALL, {
+        "Fizik Bilimi ve Kariyer Keşfi": [
+          "Fizik Bilimi ve Alt Dalları",
+          "Fizik Bilimine Yön Verenler"
+        ],
+        "Kuvvet ve Hareket": [
+          "Temel ve Türetilmiş Nicelikler",
+          "Skaler ve Vektörel Nicelikler",
+          "Doğadaki Temel Kuvvetler",
+          "Konum, Yer Değiştirme, Hız ve İvme"
+        ],
+        "Akışkanlar": [
+          "Katı ve Sıvılarda Basınç",
+          "Açık Hava Basıncı",
+          "Kaldırma Kuvveti",
+          "Bernoulli İlkesi"
+        ],
+        "Enerji": [
+          "İç Enerji, Isı ve Sıcaklık",
+          "Öz Isı ve Isı Sığası",
+          "Hâl Değişimi ve Isıl Denge",
+          "Isı Aktarım Yolları"
+        ]
+      });
+
+      add("tyt", 10, "Fizik", ALL, {
+        "Kuvvet ve Hareket": [
+          "Sabit Hızlı Hareket",
+          "Bir Boyutta Sabit İvmeli Hareket ve Grafikleri"
+        ],
+        "Enerji": [
+          "İş, Enerji ve Güç",
+          "Mekanik Enerjinin Korunumu",
+          "Enerji Kaynakları"
+        ],
+        "Elektrik": [
+          "Elektrik Akımı ve Basit Devreler",
+          "Ohm Yasası",
+          "Dirençlerin Bağlanması",
+          "Üreteçlerin Bağlanması",
+          "Elektrik Güvenliği ve Topraklama"
+        ],
+        "Dalgalar": [
+          "Dalgaların Temel Kavramları",
+          "Dalgaların Sınıflandırılması",
+          "Su Dalgalarında Yansıma ve Kırılma",
+          "Rezonans ve Deprem"
+        ]
+      });
+
+      // --- KİMYA (TYT) ---
+      add("tyt", 9, "Kimya", ALL, {
+        "Etkileşim": [
+          "Kimya Bilimi ve Laboratuvar Güvenliği",
+          "Atom Modelleri ve Atomun Yapısı",
+          "Periyodik Sistem ve Özellikleri"
+        ],
+        "Çeşitlilik": [
+          "İyonik Bağlar",
+          "Kovalent Bağlar",
+          "Metalik Bağlar",
+          "Moleküller Arası Zayıf Etkileşimler",
+          "Maddenin Fiziksel Hâlleri"
+        ],
+        "Sürdürülebilirlik": [
+          "Metal Nanoparçacıklar ve Yeşil Kimya"
+        ]
+      });
+
+      add("tyt", 10, "Kimya", ALL, {
+        "Etkileşim": [
+          "Kimyasal Tepkimeler ve Denklemler",
+          "Mol Kavramı",
+          "Kimyasal Hesaplamalar"
+        ],
+        "Çeşitlilik": [
+          "Gazların Özellikleri ve Gaz Yasaları",
+          "Çözeltiler ve Derişim Birimleri",
+          "Koligatif Özellikler"
+        ],
+        "Sürdürülebilirlik": [
+          "Atmosfer, Su ve Toprak Kirliliği"
+        ]
+      });
+
+      // --- BİYOLOJİ (TYT) ---
+      add("tyt", 9, "Biyoloji", ALL, {
+        "Yaşam": [
+          "Canlıların Ortak Özellikleri",
+          "Canlıların Çeşitliliği ve Sınıflandırılması"
+        ],
+        "Organizasyon": [
+          "İnorganik Bileşikler",
+          "Karbonhidratlar, Yağlar ve Proteinler",
+          "Enzimler, Vitaminler ve Nükleik Asitler",
+          "Hücrenin Yapısı ve Organelleri",
+          "Hücre Zarından Madde Geçişleri"
+        ]
+      });
+
+      add("tyt", 10, "Biyoloji", ALL, {
+        "Enerji": [
+          "ATP ve Hücresel Enerji",
+          "Fotosentez",
+          "Kemosentez",
+          "Oksijenli ve Oksijensiz Solunum",
+          "Fermantasyon"
+        ],
+        "Ekoloji": [
+          "Ekosistem Bileşenleri ve Besin Ağları",
+          "Madde Döngüleri ve Ekolojik Sürdürülebilirlik"
+        ]
+      });
+
+      // --- TÜRK DİLİ VE EDEBİYATI (TYT) ---
+      add("tyt", 9, "Türk Dili ve Edebiyatı", ALL, {
+        "Sözün İnceliği ve Anlam Arayışı": [
+          "Sözcükte Anlam",
+          "Cümlede Anlam",
+          "Paragrafta Anlam ve Yapı",
+          "Şiir Bilgisi ve Söz Sanatları",
+          "Hikâye ve Roman Türü"
+        ],
+        "Dil Bilgisi": [
+          "Ses Bilgisi",
+          "Yazım Kuralları",
+          "Noktalama İşaretleri",
+          "İsimler, Sıfatlar ve Zamirler",
+          "Zarflar, Edat, Bağlaç ve Ünlem"
+        ]
+      });
+
+      add("tyt", 10, "Türk Dili ve Edebiyatı", ALL, {
+        "Sözün Ezgisi ve Dünden Bugüne": [
+          "İslamiyet Öncesi ve Geçiş Dönemi Türk Edebiyatı",
+          "Halk Edebiyatı ve Koşuk-Koşma",
+          "Divan Edebiyatı ve Gazel-Kaside",
+          "Dede Korkut Hikâyeleri ve Mesnevi",
+          "Destan ve Efsane"
+        ],
+        "Dil Bilgisi": [
+          "Fiillerde Kip ve Ek Fiil",
+          "Fiilimsiler",
+          "Sözcükte Yapı ve Ekler",
+          "Tamlamalar"
+        ]
+      });
+
+      // --- TARİH (TYT) ---
+      add("tyt", 9, "Tarih", ALL, {
+        "Geçmişin İnşa Sürecinde Tarih": [
+          "Tarih Bilimi, Kaynaklar ve Zaman"
+        ],
+        "Eski Çağ Medeniyetleri": [
+          "Tarım Devrimi ve İlk Yerleşimler",
+          "Mezopotamya, Anadolu ve Akdeniz Medeniyetleri"
+        ],
+        "Orta Çağ Medeniyetleri": [
+          "İslamiyet Öncesi Türk Devletleri",
+          "İslam Medeniyetinin Doğuşu ve Yayılışı"
+        ]
+      });
+
+      add("tyt", 10, "Tarih", ALL, {
+        "Türkistan'dan Türkiye'ye": [
+          "Büyük Selçuklu ve Türkiye Selçuklu Devleti",
+          "Anadolu'nun Türkleşmesi ve Haçlı Seferleri"
+        ],
+        "Beylikten Devlete Osmanlı": [
+          "Osmanlı Kuruluş Dönemi ve İskân Politikası",
+          "İstanbul'un Fethi ve Dünya Gücü Osmanlı",
+          "Osmanlı Devlet ve Toplum Düzeni"
+        ]
+      });
+
+      // --- COĞRAFYA (TYT) ---
+      add("tyt", 9, "Coğrafya", ALL, {
+        "Coğrafyanın Doğası ve Mekânsal Bilgi": [
+          "Coğrafya Bilimi ve Alt Dalları",
+          "Harita Bilgisi ve Koordinat Sistemi"
+        ],
+        "Doğal ve Beşerî Sistemler": [
+          "Atmosfer, İklim Elemanları ve İklim Tipleri",
+          "Nüfusun Özellikleri ve Dağılışı"
+        ]
+      });
+
+      add("tyt", 10, "Coğrafya", ALL, {
+        "Doğal Sistemler": [
+          "İç Kuvvetler ve Levha Tektoniği",
+          "Dış Kuvvetler ve Yer Şekilleri",
+          "Türkiye'nin Yer Şekilleri"
+        ],
+        "Beşerî Sistemler ve Afetler": [
+          "Göçler ve Yerleşme Türleri",
+          "Doğal Afetler ve Afet Yönetimi"
+        ]
+      });
+
+      // --- FELSEFE & DİN KÜLTÜRÜ (TYT) ---
+      add("tyt", 10, "Felsefe", ALL, {
+        "Felsefeye Giriş": [
+          "Felsefenin Anlamı ve Düşünme İlkeleri",
+          "Varlık Felsefesi (Ontoloji)",
+          "Bilgi Felsefesi (Epistemoloji)",
+          "Bilim, Ahlak, Din, Siyaset ve Sanat Felsefesi"
+        ]
+      });
+
+      add("tyt", 9, "Din Kültürü", ALL, {
+        "İnanç ve İbadet": [
+          "İslam'da Bilgi Kaynakları ve İnanç Esasları",
+          "İbadetler, Değerler ve Gönül Coğrafyamız"
+        ]
+      });
+
+      add("tyt", 10, "Din Kültürü", ALL, {
+        "İslam ve Hayat": [
+          "Allah-İnsan İlişkisi ve Hz. Muhammed",
+          "İslam Düşüncesinde Yorumlar ve Ahlak"
+        ]
+      });
+
+      // ==================== 2. AŞAMA (AYT • 11. SINIF) ====================
+
+      // --- 11. SINIF FİZİK (AYT — SAY) — DERS KİTABI / MAARİF MODELİ ---
+      add("ayt", 11, "Fizik", ["SAY"], {
+        "1. Ünite: Kuvvet ve Hareket": [
+          "Serbest Düşme Hareketi (İvme ve Hız Değişimi İlişkisi)",
+          "İki Boyutta Sabit İvmeli Hareket (Yatay ve Eğik Atış)",
+          "Newton'ın Hareket Yasaları ve Serbest Cisim Diyagramı",
+          "Statik ve Kinetik Sürtünme Kuvveti",
+          "Limit Hız",
+          "Düzgün Çembersel Hareket ve Uygulamaları"
+        ],
+        "2. Ünite: Elektrik ve Manyetizma": [
+          "Elektriksel Kuvvet",
+          "Elektrik Alan",
+          "Faraday Kafesi",
+          "Mıknatıs ve Manyetik Alan Çizgileri",
+          "Manyetik Alan",
+          "Akım Makarası ve Elektromıknatıs",
+          "Manyetik Kuvvet ve Elektrik Motoru",
+          "Manyetik Akı ve İndüksiyon",
+          "Alternatif Akım ve Transformatör"
+        ],
+        "3. Ünite: Optik": [
+          "Aydınlanma",
+          "Düzlem Ayna",
+          "Küresel Aynalar",
+          "Işığın Kırılması",
+          "Fiber Optik ve Prizmalar",
+          "Mercekler"
+        ]
+      });
+
+      // --- 11. SINIF MATEMATİK (AYT — SAY, EA) — DERS KİTABI / MAARİF MODELİ ---
+      add("ayt", 11, "Matematik", ["SAY", "EA"], {
+        "1. Tema: İstatistiksel Araştırma Süreci": [
+          "İki Nicel Değişkenli İstatistiksel Araştırma ve Veri Toplama",
+          "Serpme Diyagramları ve Korelasyon Katsayısı"
+        ],
+        "2. Tema: Geometrik Şekiller": [
+          "Dörtgenlerde Açı Özellikleri (Yamuk, Paralelkenar, Eşkenar Dörtgen, Dikdörtgen, Kare)",
+          "Dörtgenlerde Kenar Uzunlukları Arasındaki İlişki",
+          "Dörtgenlerin Köşegen ve Simetri Özellikleri",
+          "Dörtgenlerde Alan Özellikleri",
+          "Deltoid",
+          "Çokgenler ve Düzgün Çokgenlerde Açı, Köşegen ve Alan"
+        ],
+        "3. Tema: Trigonometrik Fonksiyonlar": [
+          "Birim Çember, Yönlü Açı ve Esas Ölçü",
+          "Trigonometrik Referans Fonksiyonlar (sin, cos, tan, cot) ve Nitel Özellikleri",
+          "Trigonometrik Fonksiyonlarda Dönüşümler",
+          "Trigonometrik Fonksiyonlarda İndirgeme Bağıntıları",
+          "Trigonometrik Denklemler (sin, cos, tan, cot)"
+        ],
+        "4. Tema: Üstel ve Logaritmik Fonksiyonlar": [
+          "Üstel Fonksiyonlar ve Nitel Özellikleri",
+          "Üstel Fonksiyonların Ters Fonksiyonları",
+          "Logaritmik Fonksiyonlar ve Logaritma Özellikleri",
+          "Üstel ve Logaritmik Denklemler",
+          "Üstel ve Logaritmik Eşitsizlikler"
+        ],
+        "5. Tema: Fonksiyonların Bileşkesi ve İşlemler": [
+          "Fonksiyonların Bileşkesi ve Nitel Özellikleri",
+          "Fonksiyonlarda Dört İşlem (Toplama, Çıkarma, Çarpma, Bölme)"
+        ]
+      });
+
+      // --- 11. SINIF KİMYA (AYT — SAY) — DERS KİTABI / MAARİF MODELİ ---
+      add("ayt", 11, "Kimya", ["SAY"], {
+        "1. Tema: Etkileşim — Enerji ve Tepkime Hızı": [
+          "Tepkimelerde Enerji Değişimi ve Enerji Kaynağı Olma Potansiyeli",
+          "Bağ Enerjileriyle Tepkime Entalpisi",
+          "Standart Oluşum ve Standart Tepkime Entalpisi",
+          "Çarpışma Teorisi ve Aktivasyon Enerjisi",
+          "Ortalama Tepkime Hızı Hesaplamaları",
+          "Tepkime Hızına Etki Eden Faktörler",
+          "Hız Denklemi, Tek ve Çok Basamaklı Tepkimeler"
+        ],
+        "2. Tema: Çeşitlilik — Denge, Asit-Baz ve Çözünürlük": [
+          "Tersinir Tepkimeler, Fiziksel ve Kimyasal Denge",
+          "Denge Sabiti İfadesi ve Tepkime Oranı",
+          "Dengeye Etki Eden Faktörler (Derişim, Hacim, Basınç, Sıcaklık, Katalizör)",
+          "Saf Suyun Otoiyonizasyonu ve Asit-Baz Teorileri",
+          "Asit ve Bazların Kuvveti ve pH Hesaplamaları",
+          "Kuvvetli Asit-Baz Nötralleşme Tepkimeleri ve Titrasyonları",
+          "Asidik ve Bazik Ürünlerin Seçimi",
+          "Molar Çözünürlük ve Çözünürlük Çarpımı (Kçç)",
+          "Çözünürlüğe Etki Eden Faktörler (Sıcaklık ve Ortak İyon Etkisi)"
+        ],
+        "3. Tema: Sürdürülebilirlik — Nanoteknoloji ve Sürdürülebilirlik": [
+          "Yeşil Hidrojen Enerjisi",
+          "Nanoteknolojik Ürünlerin Seçimi",
+          "Mikroplastik ve Nanoplastiklerin Etkileri"
+        ]
+      });
+
+      // --- 11. SINIF BİYOLOJİ (AYT — SAY) — DERS KİTABI / MAARİF MODELİ ---
+      add("ayt", 11, "Biyoloji", ["SAY"], {
+        "1. Tema: Tepki": [
+          "Canlılarda Uyaranlara Karşı Tepki Mekanizmaları",
+          "Bitkilerde Hormonların Etkileri",
+          "Bitkilerde Tepki Mekanizmaları ve Yönelme Hareketleri",
+          "Duyu Reseptörleri ve Duyu Organları",
+          "Hayvanlarda Sinir Sistemi Farklılıkları",
+          "İnsanda Sinir Sistemi ve Refleks Mekanizması",
+          "Harekete Dayalı Tepki ve İskelet Kaslarının Kasılma-Gevşeme Mekanizması",
+          "Bağışıklık Sistemi ve Alerjik Tepkiler"
+        ],
+        "2. Tema: Homeostazi": [
+          "Homeostazinin Önemi, Homeostatik Süreçler ve Geri Bildirim",
+          "Homeostazide Sinir Sisteminin Etkileri",
+          "Endokrin Sisteminin Homeostazi İşlevi",
+          "Dolaşım Sistemi ve Homeostazi İlişkisi",
+          "Solunum Sisteminin Homeostazideki Rolü",
+          "Boşaltım Sisteminin Homeostazi İşlevi",
+          "Sistemlerin Eşgüdümlü Çalışması",
+          "Homeostazinin Sağlanamadığı Durumlar ve Sağlık Problemleri"
+        ]
+      });
+
+      // --- 11. SINIF TÜRK DİLİ VE EDEBİYATI (AYT — EA, SÖZ) ---
+      add("ayt", 11, "Türk Dili ve Edebiyatı", ["EA", "SOZ"], {
+        "1. Tema: Bir Diyeceğim Var!": [
+          "Geleneksel Türk Tiyatrosu (Karagöz ve Gölge Oyunu)",
+          "Mektup, Dilekçe ve E-Posta Türleri",
+          "Dil Bilgisi: Fiilimsiler"
+        ],
+        "2. Tema: Kültür Yolculuğu": [
+          "Türk Dünyası Hikâyesi ve Anı",
+          "Orhun Abideleri ve Dîvânu Lugâti't-Türk",
+          "Âşık Tarzı Halk Şiiri ve Âşık Atışması",
+          "Dil Bilgisi: Fiilde Kip ve Çatı"
+        ],
+        "3. Tema: Yaşamın İzinde": [
+          "Roman Türü ve Yapısı",
+          "Biyografi ve Tezkire",
+          "Radyo Tiyatrosu ve Kurmaca Mülakat",
+          "Dil Bilgisi: Cümlenin Ögeleri"
+        ],
+        "4. Tema: Hayatın Aynası": [
+          "Modern Türk Tiyatrosu",
+          "Küçürek Hikâye ve Belgesel Metinler",
+          "Dil Bilgisi: Cümle Türleri"
+        ]
+      });
+
+      // --- 11. SINIF TARİH (AYT — EA, SÖZ) ---
+      add("ayt", 11, "Tarih", ["EA", "SOZ"], {
+        "1. Ünite: Değişen Dünyada Osmanlı Devleti (1683–1789)": [
+          "1683–1789 Siyasi ve Askerî Mücadeleler",
+          "Lale Devri ve Devlet-Toplum Hayatına Etkileri",
+          "1755 Lizbon ve 1766 İstanbul Depremlerinin Etkileri",
+          "Sanayi Devrimi'nin Siyasi, Sosyal ve Ekonomik Etkileri"
+        ],
+        "2. Ünite: Dönüşüm Sürecinde Osmanlı (1789–1908)": [
+          "Fransız İhtilali'nin Devlet ve Toplum Hayatına Etkileri",
+          "1789–1908 Siyasi, Askerî ve İdari Gelişmeler (Tanzimat, Islahat, Meşrutiyet)",
+          "Bilim, Sanat, Teknoloji ve Osmanlı'da Sanayileşme Çabaları"
+        ],
+        "3. Ünite: Savaşlar Sarmalında Osmanlı (1908–1918)": [
+          "1908–1918 Siyasi ve Askerî Gelişmeler",
+          "Kitlesel Göçler ve Salgınların Devlet-Toplum Hayatına Etkileri",
+          "Osmanlı Devleti'nin İnsanlık Tarihine Katkısı"
+        ]
+      });
+
+      // --- 11. SINIF COĞRAFYA (AYT — EA, SÖZ) ---
+      add("ayt", 11, "Coğrafya", ["EA", "SOZ"], {
+        "1–2. Ünite: Coğrafyanın Doğası ve CBS": [
+          "Mekânsal Sorunlar Karşısında Coğrafya Bilimi",
+          "Web Tabanlı CBS Uygulamaları"
+        ],
+        "3–4. Ünite: Doğal ve Beşerî Sistemler": [
+          "Su Kaynakları ve Türkiye'deki Su Kaynaklarının Etkileri (Mavi Vatan)",
+          "Yerleşmelerin Mekânsal Organizasyonu ve Etki Alanları"
+        ],
+        "5. Ünite: Ekonomik Faaliyetler ve Etkileri": [
+          "Tarımsal Faaliyetler, Gıda Güvencesi ve Sürdürülebilir Tarım",
+          "Stratejik ve Kritik Madenler",
+          "Enerji Kaynakları ve Sanayileşmenin Mekânsal Etkileri"
+        ],
+        "6–7. Ünite: Afetler, Sürdürülebilir Çevre ve Küresel Bağlantılar": [
+          "Gezegen Sınırı, Küresel İklim Değişikliği ve Suyun Sürdürülebilir Kullanımı",
+          "Türkiye'nin Kültürel Hinterlandı ve Örnek Ülke Karşılaştırmaları"
+        ]
+      });
+
+      // --- 11. SINIF FELSEFE (AYT — SÖZ) ---
+      add("ayt", 11, "Felsefe", ["SOZ"], {
+        "11. Sınıf Felsefe Üniteleri": [
+          "Çevre Sorunları ve Felsefe",
+          "Teknoloji ve Hayat",
+          "Akıl ve İnanç",
+          "Edebiyat ve Felsefe",
+          "Hayatın Anlamı",
+          "Hukuk ve Felsefe"
+        ]
+      });
+
+      // --- 11. SINIF DİN KÜLTÜRÜ VE AHLAK BİLGİSİ (AYT — SÖZ) ---
+      add("ayt", 11, "Din Kültürü ve Ahlak Bilgisi", ["SOZ"], {
+        "11. Sınıf Din Kültürü Üniteleri": [
+          "Kader, İrade ve Sorumluluk",
+          "Din, Felsefe, Bilim ve Sanat",
+          "İslam Medeniyeti ve Gönül Coğrafyamız",
+          "İnançla İlgili Meseleler (Felsefi Yaklaşımlar, Kötülük Problemi, Din İstismarı)",
+          "Yahudilik ve Hristiyanlık"
+        ]
+      });
+
+      // --- 11. SINIF İNGİLİZCE / YDT (AYT — DİL) ---
+      add("ayt", 11, "İngilizce (YDT)", ["DIL"], {
+        "YDT İngilizce Modülleri": [
+          "Tenses, Modals & Passive Voice",
+          "Relative, Noun & Adverbial Clauses",
+          "Phrasal Verbs & Prepositions",
+          "Reading Comprehension & Cloze Test",
+          "Paraphrasing, Dialogue & Irrelevant Sentence"
+        ]
+      });
+
+      return list;
+    }
+
+    const ALL_TOPICS = buildCurriculum();
+
+    // =========================================================================
+    // 3. DİNAMİK VE BAĞIMSIZ FIREBASE v10 YÜKLEYİCİ
+    // =========================================================================
+    function trackEvent(eventName, params) {
+      if (!fbAnalytics || !fbAnalyticsMod) return;
+      try {
+        fbAnalyticsMod.logEvent(fbAnalytics, eventName, params || {});
+      } catch (e) {}
+    }
+
+    async function initFirebase() {
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        fbAuth = authMod.getAuth(app);
+        fbDb = fsMod.getFirestore(app);
+        fbAuthMod = authMod;
+        fbFsMod = fsMod;
+        fbReady = true;
+
+        fbAuthMod.onAuthStateChanged(fbAuth, async (user) => {
+          try {
+            if (!user) return;
+            let data = null;
+            try {
+              const snap = await fbFsMod.getDoc(fbFsMod.doc(fbDb, "users", user.uid));
+              if (snap.exists()) data = snap.data();
+            } catch (e) {}
+
+            if (!data || !data.field) {
+              pendingFirebaseUser = user;
+              openModal("modal-field-pick");
+              return;
+            }
+
+            activeUser = {
+              id: user.uid,
+              email: user.email,
+              name: data.displayName || data.name || user.displayName || user.email.split("@")[0],
+              field: data.field,
+              theme: data.theme || "light",
+              progress: data.progress || {},
+              isFirebase: true
+            };
+            enterApp();
+          } catch (e) {}
+        });
+
+        try {
+          const analyticsMod = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js");
+          const supported = await analyticsMod.isSupported();
+          if (supported) {
+            fbAnalytics = analyticsMod.getAnalytics(app);
+            fbAnalyticsMod = analyticsMod;
+            trackEvent("page_view", { page_title: document.title });
+          }
+        } catch (analyticsErr) {}
+      } catch (err) {
+        fbReady = false;
+      }
+    }
+
+    // =========================================================================
+    // 4. YEREL VE BULUT VERİ YÖNETİMİ
+    // =========================================================================
     function setSyncStatus(mode) {
-      const pill = document.getElementById('sync-status-pill');
-      const text = document.getElementById('sync-status-text');
+      const pill = document.getElementById("sync-status-pill");
+      const text = document.getElementById("sync-status-text");
+      const accBadge = document.getElementById("account-mode-badge");
       if (!pill || !text) return;
-      if (mode === 'saving') {
-        text.textContent = 'Kaydediliyor...';
-        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-mustard-tint text-mustard';
-      } else if (mode === 'synced') {
-        text.textContent = 'Bulut senkronize';
-        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark';
+
+      if (mode === "saving") {
+        text.textContent = "Kaydediliyor...";
+        pill.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-mustard-tint text-mustard";
+      } else if (mode === "synced") {
+        text.textContent = "Bulut senkronize";
+        pill.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark";
+        if (accBadge) accBadge.textContent = "Bulut Hesabı";
       } else {
-        text.textContent = 'Misafir (Yerel)';
-        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-paper-subtle text-ink-muted dark:bg-coal-subtle dark:text-stone-400';
+        text.textContent = "Yerel Mod";
+        pill.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-paper-subtle text-ink-muted dark:bg-coal-subtle dark:text-stone-400";
+        if (accBadge) accBadge.textContent = "Yerel Mod";
       }
     }
 
     function translateFirebaseError(code) {
       switch (code) {
-        case 'auth/email-already-in-use': return 'Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı dene.';
-        case 'auth/invalid-email': return 'Geçerli bir e-posta adresi gir.';
-        case 'auth/weak-password': return 'Şifre en az 6 karakter olmalı.';
-        case 'auth/user-not-found':
-        case 'auth/wrong-password':
-        case 'auth/invalid-credential': return 'E-posta veya şifre hatalı. Bilgilerini kontrol et.';
-        case 'auth/popup-closed-by-user': return 'Google giriş penceresi kapatıldı.';
-        case 'auth/unauthorized-domain': return 'Google ile giriş için bu alan adının Firebase Console (Authentication → Settings → Authorized domains) listesinde olması gerekir. Şimdilik E-posta/Şifre veya Misafir Modu ile devam edebilirsin.';
-        default: return 'İşlem tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene.';
+        case "auth/email-already-in-use": return "Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı dene.";
+        case "auth/invalid-email": return "Geçerli bir e-posta adresi gir.";
+        case "auth/weak-password": return "Şifre en az 6 karakter olmalı.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential": return "E-posta veya şifre hatalı. Bilgilerini kontrol et.";
+        case "auth/popup-closed-by-user": return "Google giriş penceresi kapatıldı.";
+        case "auth/popup-blocked": return "Tarayıcı açılır pencereyi engelledi. İzin verip tekrar dene veya Misafir Modu ile devam et.";
+        case "auth/unauthorized-domain": return "Bu önizleme alanında Google ile giriş kısıtlı. Canlı siteden (tekrar-app.web.app) giriş yapabilir veya şimdi Misafir Modu ile devam edebilirsin.";
+        default: return "İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene veya Misafir Modu ile devam et.";
       }
     }
 
     function getLocalUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
     }
     function saveLocalUsers(users) {
-      try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch {}
+      try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
     }
 
     async function persistActiveUser() {
       if (!activeUser) return;
-      if (USE_FIREBASE && fbDb && activeUser.isFirebase) {
-        setSyncStatus('saving');
+      if (fbReady && fbDb && fbFsMod && activeUser.isFirebase) {
+        setSyncStatus("saving");
         try {
-          await setDoc(doc(fbDb, 'users', activeUser.id), {
+          await fbFsMod.setDoc(fbFsMod.doc(fbDb, "users", activeUser.id), {
             displayName: activeUser.name,
             name: activeUser.name,
             email: activeUser.email,
@@ -1038,279 +1256,292 @@
             progress: activeUser.progress,
             updatedAt: new Date().toISOString()
           }, { merge: true });
-          setSyncStatus('synced');
+          setSyncStatus("synced");
         } catch (e) {
-          console.warn("Bulut kayıt hatası:", e);
-          showToast('Buluta kaydedilirken bir sorun oluştu.');
+          showToast("Buluta kaydedilirken bir sorun oluştu.");
         }
       } else {
-        setSyncStatus('local');
+        setSyncStatus("local");
         const users = getLocalUsers();
         users[activeUser.email] = activeUser;
         saveLocalUsers(users);
-        localStorage.setItem(SESSION_KEY, activeUser.email);
+        try { localStorage.setItem(SESSION_KEY, activeUser.email); } catch (e) {}
       }
     }
 
     function getActiveTopics() {
-      const f = activeUser ? activeUser.field : 'SAY';
-      return ALL_TOPICS.filter(t => t.stage === 'tyt' || t.fields.includes(f));
+      const f = activeUser ? activeUser.field : "SAY";
+      return ALL_TOPICS.filter(t => t.stage === "tyt" || t.fields.includes(f));
     }
 
     // =========================================================================
-    // 5. GİRİŞ / KAYIT / GOOGLE İLE GİRİŞ (SIFIR HATA)
+    // 5. GİRİŞ / KAYIT / GOOGLE / MİSAFİR AKIŞLARI
     // =========================================================================
-    window.setAuthMode = function (mode) {
+    function setAuthMode(mode) {
       authMode = mode;
-      const isReg = mode === 'register';
-      document.getElementById('auth-name-wrap').classList.toggle('hidden', !isReg);
-      document.getElementById('auth-field-wrap').classList.toggle('hidden', !isReg);
-      document.getElementById('auth-forgot-btn').classList.toggle('hidden', isReg);
-      document.getElementById('auth-submit-btn').textContent = isReg ? 'Hesap Oluştur' : 'Giriş Yap';
-      document.getElementById('auth-tab-login').className = !isReg
-        ? 'pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors'
-        : 'pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 transition-colors';
-      document.getElementById('auth-tab-register').className = isReg
-        ? 'pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors'
-        : 'pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 transition-colors';
+      const isReg = mode === "register";
+      document.getElementById("auth-name-wrap").classList.toggle("hidden", !isReg);
+      document.getElementById("auth-field-wrap").classList.toggle("hidden", !isReg);
+      document.getElementById("auth-forgot-btn").classList.toggle("hidden", isReg);
+      document.getElementById("auth-submit-btn").textContent = isReg ? "Hesap Oluştur" : "Giriş Yap";
+      document.getElementById("auth-tab-login").className = !isReg
+        ? "pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors"
+        : "pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 transition-colors";
+      document.getElementById("auth-tab-register").className = isReg
+        ? "pb-3 text-sm font-semibold border-b-2 border-terracotta text-ink dark:text-ink-light transition-colors"
+        : "pb-3 text-sm font-medium border-b-2 border-transparent text-ink-muted dark:text-stone-400 transition-colors";
       hideAuthAlert();
-    };
+    }
 
     function showAuthAlert(msg) {
-      const el = document.getElementById('auth-alert');
+      const el = document.getElementById("auth-alert");
       el.textContent = msg;
-      el.className = 'mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark';
-      el.classList.remove('hidden');
+      el.className = "mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark";
+      el.classList.remove("hidden");
     }
-    function hideAuthAlert() { document.getElementById('auth-alert').classList.add('hidden'); }
+    function hideAuthAlert() {
+      document.getElementById("auth-alert").classList.add("hidden");
+    }
 
-    window.handleAuthSubmit = async function (e) {
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       hideAuthAlert();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const password = document.getElementById('auth-password').value;
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const password = document.getElementById("auth-password").value;
 
-      if (USE_FIREBASE && fbAuth) {
+      if (fbReady && fbAuth && fbAuthMod) {
         try {
-          if (authMode === 'register') {
-            const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-            const field = document.getElementById('auth-field').value;
-            const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
-            await updateProfile(cred.user, { displayName: name });
-            activeUser = { id: cred.user.uid, email, name, field, theme: 'light', progress: {}, isFirebase: true };
+          if (authMode === "register") {
+            const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+            const field = document.getElementById("auth-field").value;
+            const cred = await fbAuthMod.createUserWithEmailAndPassword(fbAuth, email, password);
+            await fbAuthMod.updateProfile(cred.user, { displayName: name });
+            activeUser = { id: cred.user.uid, email: email, name: name, field: field, theme: "light", progress: {}, isFirebase: true };
             await persistActiveUser();
             enterApp();
           } else {
-            await signInWithEmailAndPassword(fbAuth, email, password);
+            await fbAuthMod.signInWithEmailAndPassword(fbAuth, email, password);
           }
+          return;
         } catch (err) {
           showAuthAlert(translateFirebaseError(err.code));
-        }
-        return;
-      }
-
-      // Yerel hesap veritabanı (Firebase yapılandırılmadığında)
-      const users = getLocalUsers();
-      if (authMode === 'register') {
-        if (users[email]) {
-          showAuthAlert('Bu e-posta adresiyle zaten bir hesap var. Giriş yapabilirsin.');
           return;
         }
-        const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-        const field = document.getElementById('auth-field').value;
-        activeUser = {
-          id: 'local-' + Date.now(),
-          email,
-          password,
-          name,
-          field,
-          theme: 'light',
-          progress: {}
-        };
+      }
+
+      const users = getLocalUsers();
+      if (authMode === "register") {
+        if (users[email]) {
+          showAuthAlert("Bu e-posta adresiyle zaten bir hesap var. Giriş yapabilirsin.");
+          return;
+        }
+        const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+        const field = document.getElementById("auth-field").value;
+        activeUser = { id: "local-" + Date.now(), email: email, password: password, name: name, field: field, theme: "light", progress: {} };
         await persistActiveUser();
         enterApp();
       } else {
         const existing = users[email];
         if (!existing || existing.password !== password) {
-          showAuthAlert('E-posta veya şifre hatalı. Henüz hesabın yoksa "Kayıt Ol" sekmesini kullanabilirsin.');
+          showAuthAlert("E-posta veya şifre hatalı. Henüz hesabın yoksa Kayıt Ol sekmesini kullanabilirsin.");
           return;
         }
         activeUser = existing;
-        localStorage.setItem(SESSION_KEY, email);
+        try { localStorage.setItem(SESSION_KEY, email); } catch (err) {}
         enterApp();
       }
-    };
+    }
 
-    window.handlePasswordReset = async function () {
+    async function handlePasswordReset() {
       hideAuthAlert();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
       if (!email) {
-        showAuthAlert('Şifre sıfırlamak için önce e-posta adresini yaz.');
+        showAuthAlert("Şifre sıfırlamak için önce e-posta adresini yaz.");
         return;
       }
-      if (USE_FIREBASE && fbAuth) {
+      if (fbReady && fbAuth && fbAuthMod) {
         try {
-          await sendPasswordResetEmail(fbAuth, email);
-          showAuthAlert('Şifre sıfırlama bağlantısı e-posta adresine gönderildi.');
+          await fbAuthMod.sendPasswordResetEmail(fbAuth, email);
+          showAuthAlert("Şifre sıfırlama bağlantısı e-posta adresine gönderildi.");
         } catch (err) {
           showAuthAlert(translateFirebaseError(err.code));
         }
       } else {
-        showAuthAlert('Yerel modda şifre sıfırlama için yeni bir hesap oluşturabilir veya misafir olarak devam edebilirsin.');
+        showAuthAlert("Yerel modda şifre sıfırlama desteklenmiyor. Misafir Modu ile devam edebilirsin.");
       }
-    };
+    }
 
-    window.handleGoogleSignIn = async function () {
+    async function handleGoogleSignIn() {
       hideAuthAlert();
-      if (USE_FIREBASE && fbAuth) {
+      if (fbReady && fbAuth && fbAuthMod) {
         try {
-          const provider = new GoogleAuthProvider();
-          await signInWithPopup(fbAuth, provider);
+          const provider = new fbAuthMod.GoogleAuthProvider();
+          await fbAuthMod.signInWithPopup(fbAuth, provider);
           return;
         } catch (err) {
           showAuthAlert(translateFirebaseError(err.code));
           return;
         }
       }
-      openFieldPickModal(true);
-    };
+      showAuthAlert("Bulut bağlantısı hazır değil. Şimdilik Misafir Modu ile hemen devam edebilirsin.");
+    }
 
-    window.openFieldPickModal = function (isGuest) {
+    function openFieldPickModal(isGuest) {
       pendingFirebaseUser = null;
-      quickStartPendingName = isGuest ? 'Misafir' : 'Öğrenci';
-      openModal('modal-field-pick');
-    };
+      quickStartPendingName = isGuest ? "Misafir" : "Öğrenci";
+      openModal("modal-field-pick");
+    }
 
-    window.completeQuickStart = async function (field) {
+    async function completeQuickStart(field) {
       if (pendingFirebaseUser) {
         const u = pendingFirebaseUser;
         pendingFirebaseUser = null;
         activeUser = {
           id: u.uid,
           email: u.email,
-          name: u.displayName || u.email.split('@')[0],
-          field,
-          theme: 'light',
+          name: u.displayName || u.email.split("@")[0],
+          field: field,
+          theme: "light",
           progress: {},
           isFirebase: true
         };
         await persistActiveUser();
-        closeModal('modal-field-pick');
+        closeModal("modal-field-pick");
         enterApp();
         return;
       }
 
-      const email = 'misafir@tekrar.local';
+      const email = "misafir@tekrar.local";
       const users = getLocalUsers();
       activeUser = users[email] || {
-        id: 'guest-' + Date.now(),
-        email,
-        password: '',
-        name: quickStartPendingName || 'Misafir',
-        field,
-        theme: 'light',
+        id: "guest-" + Date.now(),
+        email: email,
+        password: "",
+        name: quickStartPendingName || "Misafir",
+        field: field,
+        theme: "light",
         progress: {}
       };
       activeUser.field = field;
       await persistActiveUser();
-      closeModal('modal-field-pick');
+      closeModal("modal-field-pick");
       enterApp();
-    };
+    }
 
-    window.handleSignOut = async function () {
-      if (USE_FIREBASE && fbAuth && activeUser?.isFirebase) {
-        try { await signOut(fbAuth); } catch {}
+    async function handleSignOut() {
+      if (fbReady && fbAuth && fbAuthMod && activeUser && activeUser.isFirebase) {
+        try { await fbAuthMod.signOut(fbAuth); } catch (e) {}
       }
-      localStorage.removeItem(SESSION_KEY);
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
       activeUser = null;
-      closeModal('modal-profile');
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-    };
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+    }
 
     function enterApp() {
       applyTheme();
-      setSyncStatus(activeUser?.isFirebase ? 'synced' : 'local');
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      switchTab('today');
+      setSyncStatus(activeUser && activeUser.isFirebase ? "synced" : "local");
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      trackEvent("login", { method: activeUser && activeUser.isFirebase ? "firebase" : "guest", field: activeUser ? activeUser.field : "SAY" });
+      switchTab("today");
     }
 
     // =========================================================================
     // 6. BİLİMSEL TEKRAR VE TARİH HESAPLARI
     // =========================================================================
     function formatDateISO(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-    function parseDateISO(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
-    function addDays(iso, n) { const d = parseDateISO(iso); d.setDate(d.getDate() + n); return formatDateISO(d); }
-    function diffDays(a, b) { return Math.round((parseDateISO(b) - parseDateISO(a)) / 86400000); }
-    function getTodayISO() { return formatDateISO(new Date()); }
-    function formatTRDate(iso) { return iso ? parseDateISO(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) : '-'; }
+    function parseDateISO(s) {
+      const parts = s.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    function addDays(iso, n) {
+      const d = parseDateISO(iso);
+      d.setDate(d.getDate() + n);
+      return formatDateISO(d);
+    }
+    function diffDays(a, b) {
+      return Math.round((parseDateISO(b) - parseDateISO(a)) / 86400000);
+    }
+    function getTodayISO() {
+      return formatDateISO(new Date());
+    }
+    function formatTRDate(iso) {
+      return iso ? parseDateISO(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) : "-";
+    }
 
     function calculateMemory(prog) {
       if (!prog || !prog.lastReviewed) return 0;
       const t = Math.max(0, diffDays(prog.lastReviewed, getTodayISO()));
-      const S = Math.max(1, prog.intervalDays || 1);
+      const S = Math.max(1, prog.intervalDays || INTERVALS[prog.stage || 0] || 1);
       return Math.max(5, Math.min(100, Math.round(100 * Math.exp(-t / S))));
     }
 
     function computeNextReview(prog, quality) {
-      const stage = prog ? prog.stage : 0;
+      const stage = prog ? (prog.stage || 0) : 0;
       const cur = prog ? (prog.intervalDays || 1) : 1;
-      if (quality === 'forgot') return { nextStage: 0, days: 1 };
-      if (quality === 'hard') return { nextStage: stage, days: Math.max(1, Math.round(cur * 0.7)) };
-      if (quality === 'good') {
+      if (quality === "forgot") return { nextStage: 0, days: 1 };
+      if (quality === "hard") {
+        const ns = Math.max(0, stage - 1);
+        return { nextStage: ns, days: Math.max(1, Math.round(cur * 0.7)) };
+      }
+      if (quality === "good") {
         const ns = Math.min(INTERVALS.length - 1, stage + 1);
         return { nextStage: ns, days: INTERVALS[ns] };
       }
-      const ns = Math.min(INTERVALS.length - 1, stage + 1);
-      return { nextStage: ns, days: Math.round(INTERVALS[ns] * 1.25) };
+      const ns = Math.min(INTERVALS.length - 1, stage + 2);
+      return { nextStage: ns, days: INTERVALS[ns] };
     }
 
     // =========================================================================
     // 7. ARAYÜZ ÇİZİMİ
     // =========================================================================
     function applyTheme() {
-      const isDark = activeUser?.theme === 'dark';
-      document.documentElement.classList.toggle('dark', isDark);
+      const isDark = activeUser && activeUser.theme === "dark";
+      document.documentElement.classList.toggle("dark", Boolean(isDark));
     }
 
-    window.toggleTheme = function () {
+    function toggleTheme() {
       if (!activeUser) return;
-      activeUser.theme = activeUser.theme === 'dark' ? 'light' : 'dark';
+      activeUser.theme = activeUser.theme === "dark" ? "light" : "dark";
       applyTheme();
       persistActiveUser();
-    };
+    }
 
-    window.switchTab = function (tab) {
+    function switchTab(tab) {
       currentTab = tab;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-tab').forEach(b => {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const targetPanel = document.getElementById("tab-" + tab);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(b => {
         const act = b.dataset.tab === tab;
         b.className = act
-          ? 'nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 bg-paper-subtle dark:bg-coal-subtle text-terracotta dark:text-terracotta-dark'
-          : 'nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-ink-light';
+          ? "nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 bg-paper-subtle dark:bg-coal-subtle text-terracotta dark:text-terracotta-dark"
+          : "nav-tab px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-ink-light";
       });
-      document.querySelectorAll('.nav-tab-mobile').forEach(b => {
+      document.querySelectorAll(".nav-tab-mobile").forEach(b => {
         const act = b.dataset.tab === tab;
         b.className = act
-          ? 'nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-center whitespace-nowrap bg-terracotta text-white'
-          : 'nav-tab-mobile flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-center whitespace-nowrap bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300';
+          ? "nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition-colors relative text-terracotta dark:text-terracotta-dark bg-terracotta-tint/50 dark:bg-terracotta/15"
+          : "nav-tab-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition-colors relative text-ink-muted dark:text-stone-400";
       });
       renderAll();
-    };
+    }
 
     function renderAll() {
       if (!activeUser) return;
-      document.getElementById('header-field-badge').textContent = activeUser.field;
-      document.getElementById('header-user-name').textContent = activeUser.name || 'Öğrenci';
+      document.getElementById("header-field-badge").textContent = activeUser.field;
+      const nameEl = document.getElementById("header-user-name");
+      if (nameEl) nameEl.textContent = activeUser.name || "Öğrenci";
       renderToday();
       renderCurriculum();
       renderCalendar();
       renderCurve();
-      lucide.createIcons();
+      renderAccount();
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function renderToday() {
@@ -1319,39 +1550,42 @@
       const progress = activeUser.progress || {};
 
       const dueList = [];
-      let studied = 0, memSum = 0;
+      let studied = 0;
+      let memSum = 0;
       topics.forEach(t => {
         const p = progress[t.id];
         if (p) {
           studied++;
           const mem = calculateMemory(p);
           memSum += mem;
-          if (p.nextReview <= today) dueList.push({ topic: t, prog: p, mem, overdue: p.nextReview < today });
+          if (p.nextReview <= today) {
+            dueList.push({ topic: t, prog: p, mem: mem, overdue: p.nextReview < today });
+          }
         }
       });
-      dueList.sort((a, b) => (b.overdue - a.overdue) || (a.mem - b.mem));
+      dueList.sort((a, b) => (Number(b.overdue) - Number(a.overdue)) || (a.mem - b.mem));
 
-      document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-      document.getElementById('today-greeting').textContent = `Merhaba, ${activeUser.name || 'Öğrenci'}`;
-      document.getElementById('tekrar-daily-note').textContent = dueList.length > 0
-        ? `Bugün ${dueList.length} tekrarın var, kısa bir ısınmayla başlayalım.`
-        : 'Bugün bekleyen tekrarın yok, Müfredat\'tan yeni bir konu ekleyebilirsin.';
+      document.getElementById("today-date-label").textContent = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("today-greeting").textContent = "Merhaba, " + (activeUser.name || "Öğrenci");
+      document.getElementById("tekrar-daily-note").textContent = dueList.length > 0
+        ? "Bugün " + dueList.length + " tekrarın var, kısa bir ısınmayla başlayalım."
+        : "Bugün bekleyen tekrarın yok, Müfredat sekmesinden yeni bir konu ekleyebilirsin.";
 
-      document.getElementById('stat-due-today').textContent = dueList.length;
-      document.getElementById('stat-studied-ratio').textContent = `${studied}/${topics.length}`;
-      document.getElementById('stat-avg-memory').textContent = `%${studied ? Math.round(memSum / studied) : 0}`;
-      document.getElementById('today-list-count').textContent = dueList.length;
+      document.getElementById("stat-due-today").textContent = dueList.length;
+      document.getElementById("stat-studied-ratio").textContent = studied + "/" + topics.length;
+      document.getElementById("stat-avg-memory").textContent = "%" + (studied ? Math.round(memSum / studied) : 0);
+      document.getElementById("today-list-count").textContent = dueList.length;
 
-      ['nav-due-badge', 'nav-due-badge-mobile'].forEach(id => {
+      ["nav-due-badge", "nav-due-badge-mobile"].forEach(id => {
         const el = document.getElementById(id);
+        if (!el) return;
         el.textContent = dueList.length;
-        el.classList.toggle('hidden', dueList.length === 0);
+        el.classList.toggle("hidden", dueList.length === 0);
       });
 
-      // 7 Günlük Önizleme
-      const strip = document.getElementById('seven-day-strip');
-      const dNames = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
-      strip.innerHTML = '';
+      const strip = document.getElementById("seven-day-strip");
+      const dNames = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+      let stripHtml = "";
       for (let i = 0; i < 7; i++) {
         const iso = addDays(today, i);
         const dObj = parseDateISO(iso);
@@ -1360,163 +1594,197 @@
           const p = progress[t.id];
           if (p && (p.nextReview === iso || (i === 0 && p.nextReview < today))) c++;
         });
-        strip.innerHTML += `
-          <button onclick="jumpToCalendarDate('${iso}')" class="flex flex-col items-center py-2.5 px-1 rounded-xl border transition-colors ${c > 0 ? (i === 0 ? 'bg-terracotta-tint/80 dark:bg-terracotta/15 border-terracotta/40' : 'bg-sage-tint/80 dark:bg-sage/15 border-sage/30') : 'bg-paper-bg dark:bg-coal-bg border-paper-border dark:border-coal-border'}">
-            <span class="text-[10px] font-medium text-ink-faint">${i === 0 ? 'Bugün' : dNames[dObj.getDay()]}</span>
-            <span class="text-xs font-semibold tabular-nums-mono mt-0.5">${dObj.getDate()}</span>
-            <span class="mt-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold tabular-nums-mono ${c > 0 ? (i === 0 ? 'bg-terracotta text-white' : 'bg-sage text-white') : 'text-ink-faint'}">${c}</span>
-          </button>`;
+        const cardCls = c > 0
+          ? (i === 0 ? "bg-terracotta-tint/80 dark:bg-terracotta/15 border-terracotta/40" : "bg-sage-tint/80 dark:bg-sage/15 border-sage/30")
+          : "bg-paper-bg dark:bg-coal-bg border-paper-border dark:border-coal-border";
+        const badgeCls = c > 0
+          ? (i === 0 ? "bg-terracotta text-white" : "bg-sage text-white")
+          : "text-ink-faint";
+        stripHtml += "<button type=\"button\" onclick=\"jumpToCalendarDate('" + iso + "')\" class=\"flex flex-col items-center py-2.5 px-1 rounded-xl border transition-colors " + cardCls + "\">" +
+          "<span class=\"text-[10px] font-medium text-ink-faint\">" + (i === 0 ? "Bugün" : dNames[dObj.getDay()]) + "</span>" +
+          "<span class=\"text-xs font-semibold tabular-nums-mono mt-0.5\">" + dObj.getDate() + "</span>" +
+          "<span class=\"mt-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold tabular-nums-mono " + badgeCls + "\">" + c + "</span>" +
+          "</button>";
       }
+      strip.innerHTML = stripHtml;
 
-      // Tekrar Kartları
-      const listEl = document.getElementById('today-review-list');
+      const listEl = document.getElementById("today-review-list");
       if (!dueList.length) {
-        listEl.innerHTML = `<div class="md:col-span-2 notebook-card rounded-2xl p-8 text-center flex flex-col items-center"><p class="font-serif-title text-base font-semibold">${studied ? 'Bugünkü tüm tekrarlarını tamamladın.' : 'Henüz çalışılmış konu yok.'}</p><p class="text-xs text-ink-muted dark:text-stone-400 mt-1">Müfredat sekmesinden çalıştığın konuları işaretleyerek tekrar planını başlatabilirsin.</p></div>`;
+        listEl.innerHTML = "<div class=\"md:col-span-2 notebook-card rounded-2xl p-8 text-center flex flex-col items-center\">" +
+          "<p class=\"font-serif-title text-base font-semibold\">" + (studied ? "Bugünkü tüm tekrarlarını tamamladın." : "Henüz çalışılmış konu yok.") + "</p>" +
+          "<p class=\"text-xs text-ink-muted dark:text-stone-400 mt-1\">Müfredat sekmesinden çalıştığın konuları işaretleyerek tekrar planını başlatabilirsin.</p>" +
+          "</div>";
         return;
       }
 
-      listEl.innerHTML = dueList.map(({ topic, prog, mem, overdue }) => {
-        const memColor = mem >= 70 ? 'bg-sage' : mem >= 40 ? 'bg-mustard' : 'bg-terracotta';
-        return `
-          <div class="notebook-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs font-semibold text-sage dark:text-sage-dark">${topic.subject} • ${topic.grade}. Sınıf</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums-mono ${overdue ? 'bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark' : 'bg-mustard-tint text-mustard'}">${overdue ? `${diffDays(prog.nextReview, today)} gün gecikti` : 'Bugün'}</span>
-              </div>
-              <p class="text-[11px] text-ink-faint">${topic.unit}</p>
-              <h3 class="font-serif-title text-base font-semibold mt-0.5">${topic.title}</h3>
-            </div>
-            <div class="space-y-3">
-              <div>
-                <div class="flex justify-between text-[11px] mb-1"><span class="text-ink-faint">Hafıza Gücü</span><span class="font-semibold tabular-nums-mono">%${mem}</span></div>
-                <div class="w-full h-1.5 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden"><div class="h-full ${memColor}" style="width:${mem}%"></div></div>
-              </div>
-              <button onclick="openReviewModal('${topic.id}')" class="w-full py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition-colors">Tekrarı Değerlendir</button>
-            </div>
-          </div>`;
-      }).join('');
+      listEl.innerHTML = dueList.map(item => {
+        const topic = item.topic;
+        const prog = item.prog;
+        const mem = item.mem;
+        const overdue = item.overdue;
+        const memColor = mem >= 70 ? "bg-sage" : mem >= 40 ? "bg-mustard" : "bg-terracotta";
+        const badgeCls = overdue
+          ? "bg-terracotta-tint text-terracotta dark:bg-terracotta/20 dark:text-terracotta-dark"
+          : "bg-mustard-tint text-mustard";
+        const badgeTxt = overdue ? (diffDays(prog.nextReview, today) + " gün gecikti") : "Bugün";
+        return "<div class=\"notebook-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4\">" +
+          "<div>" +
+          "<div class=\"flex items-center justify-between gap-2 mb-1.5\">" +
+          "<span class=\"text-xs font-semibold text-sage dark:text-sage-dark\">" + topic.subject + " • " + topic.grade + ". Sınıf</span>" +
+          "<span class=\"px-2 py-0.5 rounded text-[11px] font-semibold tabular-nums-mono " + badgeCls + "\">" + badgeTxt + "</span>" +
+          "</div>" +
+          "<p class=\"text-[11px] text-ink-faint\">" + topic.unit + "</p>" +
+          "<h3 class=\"font-serif-title text-base font-semibold mt-0.5\">" + topic.title + "</h3>" +
+          "</div>" +
+          "<div class=\"space-y-3\">" +
+          "<div>" +
+          "<div class=\"flex justify-between text-[11px] mb-1\"><span class=\"text-ink-faint\">Hafıza Gücü</span><span class=\"font-semibold tabular-nums-mono\">%" + mem + "</span></div>" +
+          "<div class=\"w-full h-1.5 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden\"><div class=\"h-full " + memColor + "\" style=\"width:" + mem + "%\"></div></div>" +
+          "</div>" +
+          "<button type=\"button\" onclick=\"openReviewModal('" + topic.id + "')\" class=\"w-full py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition-colors\">Tekrarı Değerlendir</button>" +
+          "</div>" +
+          "</div>";
+      }).join("");
     }
 
-    // --- MÜFREDAT ---
-    window.setCurriculumStage = function (st) { curriculumStage = st; filterSubject = 'all'; filterGrade = 'all'; renderCurriculum(); };
-    window.setSubjectFilter = function (s) { filterSubject = s; renderCurriculum(); };
-    window.setGradeFilter = function (g) { filterGrade = g; renderCurriculum(); };
+    function setCurriculumStage(st) { curriculumStage = st; filterSubject = "all"; filterGrade = "all"; renderCurriculum(); }
+    function setSubjectFilter(s) { filterSubject = s; renderCurriculum(); }
+    function setGradeFilter(g) { filterGrade = g; renderCurriculum(); }
 
     function renderCurriculum() {
       const topics = getActiveTopics();
       const progress = activeUser.progress || {};
-      const tytTopics = topics.filter(t => t.stage === 'tyt');
-      const aytTopics = topics.filter(t => t.stage === 'ayt');
+      const tytTopics = topics.filter(t => t.stage === "tyt");
+      const aytTopics = topics.filter(t => t.stage === "ayt");
 
-      document.getElementById('stage-tyt-badge').textContent = `${tytTopics.filter(t => progress[t.id]).length}/${tytTopics.length}`;
-      document.getElementById('stage-ayt-badge').textContent = `${aytTopics.filter(t => progress[t.id]).length}/${aytTopics.length}`;
-      document.getElementById('stage-ayt-field-pill').textContent = FIELD_NAMES[activeUser.field];
+      document.getElementById("stage-tyt-badge").textContent = tytTopics.filter(t => progress[t.id]).length + "/" + tytTopics.length;
+      document.getElementById("stage-ayt-badge").textContent = aytTopics.filter(t => progress[t.id]).length + "/" + aytTopics.length;
+      document.getElementById("stage-ayt-field-pill").textContent = FIELD_NAMES[activeUser.field];
 
-      const isTyt = curriculumStage === 'tyt';
-      document.getElementById('stage-btn-tyt').className = isTyt
-        ? 'p-4 rounded-2xl border-2 border-terracotta bg-paper-card dark:bg-coal-card text-left transition-all flex items-center justify-between'
-        : 'p-4 rounded-2xl border border-paper-border dark:border-coal-border bg-paper-card/60 dark:bg-coal-card/60 text-left transition-all flex items-center justify-between hover:border-ink-faint';
-      document.getElementById('stage-btn-ayt').className = !isTyt
-        ? 'p-4 rounded-2xl border-2 border-terracotta bg-paper-card dark:bg-coal-card text-left transition-all flex items-center justify-between'
-        : 'p-4 rounded-2xl border border-paper-border dark:border-coal-border bg-paper-card/60 dark:bg-coal-card/60 text-left transition-all flex items-center justify-between hover:border-ink-faint';
+      const isTyt = curriculumStage === "tyt";
+      document.getElementById("stage-btn-tyt").className = isTyt
+        ? "p-4 rounded-2xl border-2 border-terracotta bg-paper-card dark:bg-coal-card text-left transition-all flex items-center justify-between"
+        : "p-4 rounded-2xl border border-paper-border dark:border-coal-border bg-paper-card/60 dark:bg-coal-card/60 text-left transition-all flex items-center justify-between hover:border-ink-faint";
+      document.getElementById("stage-btn-ayt").className = !isTyt
+        ? "p-4 rounded-2xl border-2 border-terracotta bg-paper-card dark:bg-coal-card text-left transition-all flex items-center justify-between"
+        : "p-4 rounded-2xl border border-paper-border dark:border-coal-border bg-paper-card/60 dark:bg-coal-card/60 text-left transition-all flex items-center justify-between hover:border-ink-faint";
 
-      document.getElementById('tyt-grade-filter').classList.toggle('hidden', !isTyt);
-      document.querySelectorAll('.grade-btn').forEach(b => {
+      document.getElementById("tyt-grade-filter").classList.toggle("hidden", !isTyt);
+      document.querySelectorAll(".grade-btn").forEach(b => {
         b.className = b.dataset.grade === filterGrade
-          ? 'grade-btn px-3 py-1 rounded-lg text-xs font-semibold bg-paper-card dark:bg-coal-card text-terracotta dark:text-terracotta-dark shadow-sm'
-          : 'grade-btn px-3 py-1 rounded-lg text-xs font-medium text-ink-muted dark:text-stone-400';
+          ? "grade-btn px-3 py-1 rounded-lg text-xs font-semibold bg-paper-card dark:bg-coal-card text-terracotta dark:text-terracotta-dark shadow-sm"
+          : "grade-btn px-3 py-1 rounded-lg text-xs font-medium text-ink-muted dark:text-stone-400";
       });
 
       const stageTopics = isTyt ? tytTopics : aytTopics;
       const subjects = [...new Set(stageTopics.map(t => t.subject))];
 
-      document.getElementById('subject-pills').innerHTML =
-        `<button onclick="setSubjectFilter('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${filterSubject === 'all' ? 'bg-terracotta text-white' : 'bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300'}">Tümü</button>` +
-        subjects.map(sub => {
-          const st = stageTopics.filter(t => t.subject === sub);
-          const done = st.filter(t => progress[t.id]).length;
-          return `<button onclick="setSubjectFilter('${sub}')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${filterSubject === sub ? 'bg-terracotta text-white font-semibold' : 'bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300 hover:text-ink'}">${sub} <span class="tabular-nums-mono opacity-80">(${done}/${st.length})</span></button>`;
-        }).join('');
+      let pillsHtml = "<button type=\"button\" onclick=\"setSubjectFilter('all')\" class=\"px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors " +
+        (filterSubject === "all" ? "bg-terracotta text-white" : "bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300") + "\">Tümü</button>";
 
-      const q = (document.getElementById('search-input').value || '').toLocaleLowerCase('tr-TR').trim();
+      subjects.forEach(sub => {
+        const st = stageTopics.filter(t => t.subject === sub);
+        const done = st.filter(t => progress[t.id]).length;
+        const activeCls = filterSubject === sub
+          ? "bg-terracotta text-white font-semibold"
+          : "bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-300 hover:text-ink";
+        pillsHtml += "<button type=\"button\" onclick=\"setSubjectFilter('" + sub + "')\" class=\"px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors " + activeCls + "\">" +
+          sub + " <span class=\"tabular-nums-mono opacity-80\">(" + done + "/" + st.length + ")</span></button>";
+      });
+      document.getElementById("subject-pills").innerHTML = pillsHtml;
+
+      const q = (document.getElementById("search-input").value || "").toLocaleLowerCase("tr-TR").trim();
       const filtered = stageTopics.filter(t => {
-        if (filterSubject !== 'all' && t.subject !== filterSubject) return false;
-        if (isTyt && filterGrade !== 'all' && String(t.grade) !== filterGrade) return false;
-        if (q && !`${t.subject} ${t.unit} ${t.title}`.toLocaleLowerCase('tr-TR').includes(q)) return false;
+        if (filterSubject !== "all" && t.subject !== filterSubject) return false;
+        if (isTyt && filterGrade !== "all" && String(t.grade) !== filterGrade) return false;
+        if (q && !(t.subject + " " + t.unit + " " + t.title).toLocaleLowerCase("tr-TR").includes(q)) return false;
         return true;
       });
 
-      const container = document.getElementById('curriculum-grouped-list');
+      const container = document.getElementById("curriculum-grouped-list");
       if (!filtered.length) {
-        container.innerHTML = `<div class="notebook-card rounded-2xl p-8 text-center text-sm text-ink-muted">Aramana uygun konu bulunamadı.</div>`;
+        container.innerHTML = "<div class=\"notebook-card rounded-2xl p-8 text-center text-sm text-ink-muted\">Aramana uygun konu bulunamadı.</div>";
         return;
       }
 
       const groups = {};
       filtered.forEach(t => {
-        const key = `${t.subject}__${t.unit}`;
+        const key = t.subject + "__" + t.unit;
         if (!groups[key]) groups[key] = { subject: t.subject, unit: t.unit, items: [] };
         groups[key].items.push(t);
       });
 
       const today = getTodayISO();
-      container.innerHTML = Object.values(groups).map(g => `
-        <div class="notebook-card rounded-2xl overflow-hidden">
-          <div class="px-4 sm:px-5 py-3 bg-paper-subtle/70 dark:bg-coal-subtle border-b border-paper-border dark:border-coal-border flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-semibold text-sage dark:text-sage-dark shrink-0">${g.subject}</span>
-              <span class="text-ink-faint">·</span>
-              <h3 class="font-serif-title text-sm font-semibold truncate">${g.unit}</h3>
-            </div>
-            <span class="text-[11px] text-ink-faint tabular-nums-mono shrink-0">${g.items.length} konu</span>
-          </div>
-          <div class="divide-y divide-paper-border/70 dark:divide-coal-border">
-            ${g.items.map(t => {
-              const p = progress[t.id];
-              const mem = p ? calculateMemory(p) : 0;
-              const barCol = mem >= 70 ? 'bg-sage' : mem >= 40 ? 'bg-mustard' : 'bg-terracotta';
-              return `
-                <div class="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2">
-                      <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums-mono bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-400">${t.grade}. Sınıf</span>
-                      <p class="text-sm font-medium text-ink dark:text-ink-light">${t.title}</p>
-                    </div>
-                    ${p ? `
-                      <div class="mt-1.5 flex items-center gap-3 text-[11px] text-ink-faint">
-                        <div class="flex items-center gap-1.5 w-28">
-                          <div class="flex-1 h-1.5 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden"><div class="h-full ${barCol}" style="width:${mem}%"></div></div>
-                          <span class="tabular-nums-mono font-semibold text-ink-muted dark:text-stone-300">%${mem}</span>
-                        </div>
-                        <span>Sonraki: <strong class="tabular-nums-mono ${p.nextReview <= today ? 'text-terracotta dark:text-terracotta-dark' : 'text-ink-muted dark:text-stone-300'}">${formatTRDate(p.nextReview)}</strong></span>
-                      </div>
-                    ` : ''}
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    ${p ? `
-                      <button onclick="openReviewModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark text-xs font-semibold hover:opacity-85">Tekrar Et</button>
-                      <button onclick="resetTopic('${t.id}')" title="Konuyu Sıfırla" class="px-2.5 py-1.5 rounded-lg border border-paper-border dark:border-coal-border text-xs text-ink-faint hover:text-terracotta">Sıfırla</button>
-                    ` : `
-                      <button onclick="markFirstStudied('${t.id}')" class="px-3.5 py-1.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition-colors">Çalıştım</button>
-                    `}
-                  </div>
-                </div>`;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = Object.values(groups).map(g => {
+        const rowsHtml = g.items.map(t => {
+          const p = progress[t.id];
+          const mem = p ? calculateMemory(p) : 0;
+          const barCol = mem >= 70 ? "bg-sage" : mem >= 40 ? "bg-mustard" : "bg-terracotta";
+          const progHtml = p
+            ? "<div class=\"mt-1.5 flex items-center gap-3 text-[11px] text-ink-faint\">" +
+              "<div class=\"flex items-center gap-1.5 w-28\">" +
+              "<div class=\"flex-1 h-1.5 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden\"><div class=\"h-full " + barCol + "\" style=\"width:" + mem + "%\"></div></div>" +
+              "<span class=\"tabular-nums-mono font-semibold text-ink-muted dark:text-stone-300\">%" + mem + "</span>" +
+              "</div>" +
+              "<span>Sonraki: <strong class=\"tabular-nums-mono " + (p.nextReview <= today ? "text-terracotta dark:text-terracotta-dark" : "text-ink-muted dark:text-stone-300") + "\">" + formatTRDate(p.nextReview) + "</strong></span>" +
+              "</div>"
+            : "";
+          const btnsHtml = p
+            ? "<button type=\"button\" onclick=\"openReviewModal('" + t.id + "')\" class=\"px-3 py-1.5 rounded-lg bg-sage-tint text-sage dark:bg-sage/20 dark:text-sage-dark text-xs font-semibold hover:opacity-85\">Tekrar Et</button>" +
+              "<button type=\"button\" onclick=\"resetTopic('" + t.id + "')\" class=\"px-2.5 py-1.5 rounded-lg border border-paper-border dark:border-coal-border text-xs text-ink-faint hover:text-terracotta\">Sıfırla</button>"
+            : "<button type=\"button\" onclick=\"markFirstStudied('" + t.id + "')\" class=\"px-3.5 py-1.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold transition-colors\">Çalıştım</button>";
+
+          return "<div class=\"px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3\">" +
+            "<div class=\"min-w-0 flex-1\">" +
+            "<div class=\"flex items-center gap-2\">" +
+            "<span class=\"px-1.5 py-0.5 rounded text-[10px] font-semibold tabular-nums-mono bg-paper-subtle dark:bg-coal-subtle text-ink-muted dark:text-stone-400\">" + t.grade + ". Sınıf</span>" +
+            "<p class=\"text-sm font-medium text-ink dark:text-ink-light\">" + t.title + "</p>" +
+            "</div>" +
+            progHtml +
+            "</div>" +
+            "<div class=\"flex items-center gap-2 shrink-0\">" + btnsHtml + "</div>" +
+            "</div>";
+        }).join("");
+
+        return "<div class=\"notebook-card rounded-2xl overflow-hidden\">" +
+          "<div class=\"px-4 sm:px-5 py-3 bg-paper-subtle/70 dark:bg-coal-subtle border-b border-paper-border dark:border-coal-border flex items-center justify-between gap-2\">" +
+          "<div class=\"flex items-center gap-2 min-w-0\">" +
+          "<span class=\"text-xs font-semibold text-sage dark:text-sage-dark shrink-0\">" + g.subject + "</span>" +
+          "<span class=\"text-ink-faint\">·</span>" +
+          "<h3 class=\"font-serif-title text-sm font-semibold truncate\">" + g.unit + "</h3>" +
+          "</div>" +
+          "<span class=\"text-[11px] text-ink-faint tabular-nums-mono shrink-0\">" + g.items.length + " konu</span>" +
+          "</div>" +
+          "<div class=\"divide-y divide-paper-border/70 dark:divide-coal-border\">" + rowsHtml + "</div>" +
+          "</div>";
+      }).join("");
     }
 
-    // --- TAKVİM ---
-    window.changeCalendarMonth = function (d) { calMonth += d; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
-    window.goToTodayCalendar = function () { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); selectedCalDate = formatDateISO(n); renderCalendar(); };
-    window.selectCalendarDate = function (iso) { selectedCalDate = iso; renderCalendar(); };
-    window.jumpToCalendarDate = function (iso) { const d = parseDateISO(iso); calYear = d.getFullYear(); calMonth = d.getMonth(); selectedCalDate = iso; switchTab('calendar'); };
+    function changeCalendarMonth(d) {
+      calMonth += d;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+    function goToTodayCalendar() {
+      const n = new Date();
+      calYear = n.getFullYear();
+      calMonth = n.getMonth();
+      selectedCalDate = formatDateISO(n);
+      renderCalendar();
+    }
+    function selectCalendarDate(iso) { selectedCalDate = iso; renderCalendar(); }
+    function jumpToCalendarDate(iso) {
+      const d = parseDateISO(iso);
+      calYear = d.getFullYear();
+      calMonth = d.getMonth();
+      selectedCalDate = iso;
+      switchTab("calendar");
+    }
 
     function renderCalendar() {
-      const mNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-      document.getElementById('calendar-month-title').textContent = `${mNames[calMonth]} ${calYear}`;
+      const mNames = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+      document.getElementById("calendar-month-title").textContent = mNames[calMonth] + " " + calYear;
       const firstDay = new Date(calYear, calMonth, 1);
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const offset = (firstDay.getDay() + 6) % 7;
@@ -1532,27 +1800,35 @@
         }
       });
 
-      const grid = document.getElementById('calendar-grid');
-      grid.innerHTML = Array(offset).fill('<div class="h-14"></div>').join('');
+      const grid = document.getElementById("calendar-grid");
+      let gridHtml = Array(offset).fill("<div class=\"h-14\"></div>").join("");
       for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const iso = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
         const items = dateMap[iso] || [];
-        const dots = items.slice(0, 4).map(() => `<span class="w-1.5 h-1.5 rounded-full ${iso <= today ? 'bg-terracotta' : 'bg-sage'}"></span>`).join('');
-        grid.innerHTML += `
-          <button onclick="selectCalendarDate('${iso}')" class="h-14 rounded-xl p-1.5 flex flex-col items-center justify-between border transition-colors ${iso === selectedCalDate ? 'border-terracotta bg-terracotta-tint/50 dark:bg-terracotta/15' : 'border-paper-border/70 dark:border-coal-border hover:bg-paper-subtle/60 dark:hover:bg-coal-subtle'}">
-            <span class="text-xs font-semibold tabular-nums-mono ${iso === today ? 'text-terracotta dark:text-terracotta-dark' : ''}">${d}</span>
-            <div class="flex gap-0.5">${dots}</div>
-          </button>`;
+        const dots = items.slice(0, 4).map(() => "<span class=\"w-1.5 h-1.5 rounded-full " + (iso <= today ? "bg-terracotta" : "bg-sage") + "\"></span>").join("");
+        const btnCls = iso === selectedCalDate
+          ? "border-terracotta bg-terracotta-tint/50 dark:bg-terracotta/15"
+          : "border-paper-border/70 dark:border-coal-border hover:bg-paper-subtle/60 dark:hover:bg-coal-subtle";
+        gridHtml += "<button type=\"button\" onclick=\"selectCalendarDate('" + iso + "')\" class=\"h-14 rounded-xl p-1.5 flex flex-col items-center justify-between border transition-colors " + btnCls + "\">" +
+          "<span class=\"text-xs font-semibold tabular-nums-mono " + (iso === today ? "text-terracotta dark:text-terracotta-dark" : "") + "\">" + d + "</span>" +
+          "<div class=\"flex gap-0.5\">" + dots + "</div>" +
+          "</button>";
       }
+      grid.innerHTML = gridHtml;
 
-      document.getElementById('calendar-selected-date-title').textContent = selectedCalDate === today ? `Bugün (${formatTRDate(today)})` : formatTRDate(selectedCalDate);
+      document.getElementById("calendar-selected-date-title").textContent = selectedCalDate === today
+        ? ("Bugün (" + formatTRDate(today) + ")")
+        : formatTRDate(selectedCalDate);
       const dayItems = dateMap[selectedCalDate] || [];
-      document.getElementById('calendar-day-list').innerHTML = dayItems.length
-        ? dayItems.map(t => `<div class="p-3 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border"><div class="text-[11px] font-semibold text-sage dark:text-sage-dark">${t.subject} • ${t.grade}. Sınıf</div><div class="text-xs font-semibold mt-0.5">${t.title}</div><button onclick="openReviewModal('${t.id}')" class="mt-2 w-full py-1.5 rounded-lg bg-terracotta text-white text-xs font-semibold">Tekrar Et</button></div>`).join('')
-        : `<p class="text-xs text-ink-faint text-center py-6">Bu tarihte planlı tekrar yok.</p>`;
+      document.getElementById("calendar-day-list").innerHTML = dayItems.length
+        ? dayItems.map(t => "<div class=\"p-3 rounded-xl bg-paper-bg dark:bg-coal-bg border border-paper-border dark:border-coal-border\">" +
+          "<div class=\"text-[11px] font-semibold text-sage dark:text-sage-dark\">" + t.subject + " • " + t.grade + ". Sınıf</div>" +
+          "<div class=\"text-xs font-semibold mt-0.5\">" + t.title + "</div>" +
+          "<button type=\"button\" onclick=\"openReviewModal('" + t.id + "')\" class=\"mt-2 w-full py-1.5 rounded-lg bg-terracotta text-white text-xs font-semibold\">Tekrar Et</button>" +
+          "</div>").join("")
+        : "<p class=\"text-xs text-ink-faint text-center py-6\">Bu tarihte planlı tekrar yok.</p>";
     }
 
-    // --- HAFIZA EĞRİSİ ---
     function renderCurve() {
       const topics = getActiveTopics();
       const progress = activeUser.progress || {};
@@ -1563,173 +1839,201 @@
           const all = stTopics.filter(t => t.subject === sub);
           const done = all.filter(t => progress[t.id]);
           const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
-          return `<div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${sub}</span><span class="tabular-nums-mono text-ink-faint">${done.length}/${all.length} (%${pct})</span></div><div class="w-full h-2 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden"><div class="h-full bg-sage" style="width:${pct}%"></div></div></div>`;
-        }).join('');
+          return "<div><div class=\"flex justify-between text-xs mb-1\"><span class=\"font-semibold\">" + sub + "</span>" +
+            "<span class=\"tabular-nums-mono text-ink-faint\">" + done.length + "/" + all.length + " (%" + pct + ")</span></div>" +
+            "<div class=\"w-full h-2 rounded-full bg-paper-subtle dark:bg-coal-subtle overflow-hidden\"><div class=\"h-full bg-sage\" style=\"width:" + pct + "%\"></div></div></div>";
+        }).join("");
       };
-      buildList('tyt', 'analytics-tyt-list');
-      document.getElementById('analytics-ayt-title').textContent = `2. Aşama (AYT — ${FIELD_NAMES[activeUser.field]}) Ders İlerlemesi`;
-      buildList('ayt', 'analytics-ayt-list');
+      buildList("tyt", "analytics-tyt-list");
+      document.getElementById("analytics-ayt-title").textContent = "2. Aşama (AYT — " + FIELD_NAMES[activeUser.field] + ") Ders İlerlemesi";
+      buildList("ayt", "analytics-ayt-list");
+    }
+
+    function renderAccount() {
+      if (!activeUser) return;
+      document.getElementById("account-email-text").textContent = activeUser.email.endsWith(".local") ? "Misafir / Yerel Profil" : activeUser.email;
+      document.getElementById("account-name-input").value = activeUser.name || "";
+      document.querySelectorAll(".field-select-btn").forEach(btn => {
+        const act = btn.dataset.fieldBtn === activeUser.field;
+        btn.className = act
+          ? "field-select-btn p-3 rounded-xl border-2 border-terracotta bg-terracotta-tint/60 dark:bg-terracotta/15 text-terracotta dark:text-terracotta-dark text-left text-xs font-semibold"
+          : "field-select-btn p-3 rounded-xl border border-paper-border dark:border-coal-border text-left text-xs font-medium";
+      });
     }
 
     // =========================================================================
-    // 8. ETKİLEŞİMLER: ÇALIŞTIM, TEKRAR, PROFİL, YEDEKLEME
+    // 8. ETKİLEŞİMLER: ÇALIŞTIM, TEKRAR, DEMO, SIFIRLAMA, YEDEKLEME
     // =========================================================================
-    window.markFirstStudied = function (id) {
+    function markFirstStudied(id) {
       const today = getTodayISO();
       activeUser.progress[id] = { stage: 0, lastReviewed: today, nextReview: addDays(today, 1), intervalDays: 1 };
       persistActiveUser();
       renderAll();
-      showToast('Konu eklendi. İlk tekrar yarın!');
-    };
+      showToast("Konu eklendi. İlk tekrar yarın!");
+    }
 
-    window.resetTopic = function (id) {
+    function resetTopic(id) {
       delete activeUser.progress[id];
       persistActiveUser();
       renderAll();
-      showToast('Konu sıfırlandı.');
-    };
+      showToast("Konu sıfırlandı.");
+    }
 
-    window.openReviewModal = function (id) {
+    function openReviewModal(id) {
       activeTopicId = id;
       const t = ALL_TOPICS.find(x => x.id === id);
       const p = activeUser.progress[id];
       if (!t || !p) return;
-      document.getElementById('rev-meta').textContent = `${t.subject} • ${t.grade}. Sınıf`;
-      document.getElementById('rev-title').textContent = t.title;
-      document.getElementById('rev-prev-forgot').textContent = `+${computeNextReview(p, 'forgot').days} gün`;
-      document.getElementById('rev-prev-hard').textContent = `+${computeNextReview(p, 'hard').days} gün`;
-      document.getElementById('rev-prev-good').textContent = `+${computeNextReview(p, 'good').days} gün`;
-      document.getElementById('rev-prev-easy').textContent = `+${computeNextReview(p, 'easy').days} gün`;
-      openModal('modal-review');
-    };
+      document.getElementById("rev-meta").textContent = t.subject + " • " + t.grade + ". Sınıf";
+      document.getElementById("rev-title").textContent = t.title;
+      document.getElementById("rev-prev-forgot").textContent = "+" + computeNextReview(p, "forgot").days + " gün";
+      document.getElementById("rev-prev-hard").textContent = "+" + computeNextReview(p, "hard").days + " gün";
+      document.getElementById("rev-prev-good").textContent = "+" + computeNextReview(p, "good").days + " gün";
+      document.getElementById("rev-prev-easy").textContent = "+" + computeNextReview(p, "easy").days + " gün";
+      openModal("modal-review");
+    }
 
-    window.submitReview = function (quality) {
+    function submitReview(quality) {
       const p = activeUser.progress[activeTopicId];
       if (!p) return;
       const today = getTodayISO();
-      const { nextStage, days } = computeNextReview(p, quality);
-      p.stage = nextStage;
+      const res = computeNextReview(p, quality);
+      p.stage = res.nextStage;
       p.lastReviewed = today;
-      p.intervalDays = days;
-      p.nextReview = addDays(today, days);
+      p.intervalDays = res.days;
+      p.nextReview = addDays(today, res.days);
+      trackEvent("review_completed", { topic_id: activeTopicId, quality: quality, next_interval_days: res.days });
       persistActiveUser();
-      closeModal('modal-review');
+      closeModal("modal-review");
       renderAll();
-      showToast(`Kaydedildi. Sonraki tekrar +${days} gün sonra.`);
-    };
+      showToast("Kaydedildi. Sonraki tekrar +" + res.days + " gün sonra.");
+    }
 
-    window.openProfileModal = function () {
-      document.getElementById('profile-email-text').textContent = activeUser.email.endsWith('.local') ? 'Yerel Profil' : activeUser.email;
-      document.getElementById('profile-name-input').value = activeUser.name || '';
-      document.querySelectorAll('.field-select-btn').forEach(btn => {
-        const act = btn.dataset.fieldBtn === activeUser.field;
-        btn.className = act
-          ? 'field-select-btn p-2.5 rounded-xl border-2 border-terracotta bg-terracotta-tint/60 dark:bg-terracotta/15 text-terracotta dark:text-terracotta-dark text-left text-xs font-semibold'
-          : 'field-select-btn p-2.5 rounded-xl border border-paper-border dark:border-coal-border text-left text-xs font-medium';
-      });
-      openModal('modal-profile');
-    };
-
-    window.saveProfileName = function () {
-      const val = document.getElementById('profile-name-input').value.trim();
+    function saveProfileName() {
+      const val = document.getElementById("account-name-input").value.trim();
       if (!val) return;
       activeUser.name = val;
       persistActiveUser();
       renderAll();
-      showToast('Ad güncellendi.');
-    };
+      showToast("Ad güncellendi.");
+    }
 
-    window.changeYksField = function (field) {
+    function changeYksField(field) {
       activeUser.field = field;
-      filterSubject = 'all';
+      filterSubject = "all";
       persistActiveUser();
-      openProfileModal();
       renderAll();
-      showToast(`Alan ${FIELD_NAMES[field]} olarak güncellendi.`);
-    };
+      showToast("Alan " + FIELD_NAMES[field] + " olarak güncellendi.");
+    }
 
-    window.exportData = function () {
-      const blob = new Blob([JSON.stringify(activeUser, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
+    function loadDemoData() {
+      const today = getTodayISO();
+      const topics = getActiveTopics();
+      if (!topics.length) return;
+      const samples = [
+        { idx: 0, stage: 1, last: -3, next: 0, intv: 3 },
+        { idx: 1, stage: 2, last: -8, next: -1, intv: 7 },
+        { idx: 2, stage: 3, last: -4, next: 10, intv: 14 },
+        { idx: Math.min(topics.length - 1, 15), stage: 0, last: -1, next: 0, intv: 1 },
+        { idx: Math.min(topics.length - 1, 25), stage: 2, last: -5, next: 2, intv: 7 }
+      ];
+      samples.forEach(s => {
+        const t = topics[s.idx];
+        if (t) {
+          activeUser.progress[t.id] = {
+            stage: s.stage,
+            lastReviewed: addDays(today, s.last),
+            nextReview: addDays(today, s.next),
+            intervalDays: s.intv
+          };
+        }
+      });
+      persistActiveUser();
+      switchTab("today");
+      showToast("Örnek demo verileri yüklendi.");
+    }
+
+    function confirmResetAllProgress() {
+      activeUser.progress = {};
+      persistActiveUser();
+      closeModal("modal-reset-confirm");
+      renderAll();
+      showToast("Tüm ilerleme sıfırlandı.");
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(activeUser, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `tekrar-yedek-${getTodayISO()}.json`;
+      a.download = "tekrar-yedek-" + getTodayISO() + ".json";
       a.click();
-      showToast('Yedek dosyası indirildi.');
-    };
+      showToast("Yedek dosyası indirildi.");
+    }
 
-    window.importData = function (e) {
-      const f = e.target.files[0]; if (!f) return;
+    function importData(e) {
+      const f = e.target.files[0];
+      if (!f) return;
       const r = new FileReader();
       r.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed && typeof parsed.progress === 'object') {
+          if (parsed && typeof parsed.progress === "object") {
             activeUser.progress = parsed.progress;
             if (parsed.field) activeUser.field = parsed.field;
             persistActiveUser();
             renderAll();
-            closeModal('modal-profile');
-            showToast('Yedek başarıyla yüklendi.');
+            showToast("Yedek başarıyla yüklendi.");
           }
-        } catch { showToast('Geçersiz yedek dosyası.'); }
+        } catch (err) {
+          showToast("Geçersiz yedek dosyası.");
+        }
       };
       r.readAsText(f);
-      e.target.value = '';
-    };
+      e.target.value = "";
+    }
 
-    window.openModal = function (id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
-    window.closeModal = function (id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
 
     let toastTimer;
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      el.classList.remove('hidden'); el.classList.add('flex');
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2600);
+      toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      }, 2600);
     }
 
     // =========================================================================
     // 9. BAŞLATMA
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      if (USE_FIREBASE && fbAuth) {
-        onAuthStateChanged(fbAuth, async (user) => {
-          if (user) {
-            let data = null;
-            try {
-              const snap = await getDoc(doc(fbDb, 'users', user.uid));
-              if (snap.exists()) data = snap.data();
-            } catch {}
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
 
-            if (!data || !data.field) {
-              // Yeni Google kullanıcısı: önce YKS alanını seçtir
-              pendingFirebaseUser = user;
-              openModal('modal-field-pick');
-              return;
-            }
-
-            activeUser = {
-              id: user.uid,
-              email: user.email,
-              name: data.displayName || data.name || user.displayName || user.email.split('@')[0],
-              field: data.field,
-              theme: data.theme || 'light',
-              progress: data.progress || {},
-              isFirebase: true
-            };
-            enterApp();
-          }
-        });
-      } else {
+      try {
         const savedEmail = localStorage.getItem(SESSION_KEY);
         const users = getLocalUsers();
         if (savedEmail && users[savedEmail]) {
           activeUser = users[savedEmail];
           enterApp();
         }
-      }
+      } catch (e) {}
+
+      initFirebase();
     });
   </script>
 </body>
